@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penjelajah Alam Semesta — Media Interaktif TK B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b1026;
+      --bg-card: #162044;
+      --bg-panel: #1f2d5c;
+      --accent-sun: #ffbe0b;
+      --accent-orange: #fb5607;
+      --accent-pink: #ff006e;
+      --accent-purple: #8338ec;
+      --accent-cyan: #00bbf9;
+      --accent-green: #06d6a0;
+      --text-light: #ffffff;
+      --text-soft: #cbd5e1;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --shadow-pop: 0 8px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top, #1b2856 0%, #0b1026 75%);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .title-font { font-family: 'Fredoka', sans-serif; letter-spacing: 0.4px; }
+
+    .stars-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 15% 25%, #fff, transparent),
+        radial-gradient(2px 2px at 72% 18%, #ffbe0b, transparent),
+        radial-gradient(3px 3px at 42% 65%, #00bbf9, transparent),
+        radial-gradient(2px 2px at 85% 78%, #fff, transparent),
+        radial-gradient(2px 2px at 28% 85%, #ffbe0b, transparent);
+      background-size: 350px 350px;
+      animation: twinkle 6s infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+
+    .app-shell {
+      position: relative; z-index: 1;
+      max-width: 1120px; margin: 0 auto; padding: 16px;
+    }
+
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: rgba(22, 32, 68, 0.9);
+      border: 3px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-lg); padding: 12px 20px;
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand h1 { margin: 0; font-size: 1.45rem; color: var(--accent-sun); }
+    .brand span { font-size: 0.85rem; color: var(--text-soft); font-weight: 700; display: block; }
+
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600;
+      border: none; border-radius: 50px; padding: 10px 18px;
+      cursor: pointer; color: #fff; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.3); transition: transform 0.12s, filter 0.15s;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.3); }
+    .btn-cyan { background: var(--accent-cyan); color: #062138; }
+    .btn-sun { background: var(--accent-sun); color: #332100; }
+    .btn-green { background: var(--accent-green); color: #033326; }
+    .btn-purple { background: var(--accent-purple); }
+    .btn-pink { background: var(--accent-pink); }
+    .btn-slate { background: #334155; }
+    .btn-lg { font-size: 1.25rem; padding: 14px 28px; }
+
+    .audio-bar {
+      display: none; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(90deg, #ff006e, #8338ec);
+      padding: 8px 18px; border-radius: 50px; margin-top: 12px;
+      font-weight: 800; font-size: 0.95rem;
+    }
+    .audio-bar.active { display: inline-flex; }
+    .wave span {
+      display: inline-block; width: 4px; height: 14px; background: #fff;
+      margin: 0 2px; border-radius: 4px; animation: wave 0.7s infinite ease-in-out;
+    }
+    .wave span:nth-child(2) { animation-delay: 0.15s; }
+    .wave span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes wave { 0%,100% { transform: scaleY(0.4); } 50% { transform: scaleY(1.3); } }
+
+    .hero-card {
+      margin-top: 20px; background: linear-gradient(135deg, #1d2d66 0%, #2a1b54 100%);
+      border: 3px solid rgba(255,255,255,0.16); border-radius: var(--radius-lg);
+      padding: 26px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: center;
+    }
+    @media (max-width: 780px) { .hero-card { grid-template-columns: 1fr; text-align: center; } }
+    .hero-card h2 { font-size: 2rem; margin: 0 0 10px; color: #fff; }
+    .hero-card p { font-size: 1.1rem; color: var(--text-soft); margin: 0 0 20px; line-height: 1.5; }
+
+    .weeks-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px; margin-top: 22px;
+    }
+    .week-card {
+      background: var(--bg-card); border: 3px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg); padding: 20px; text-align: center;
+      cursor: pointer; transition: transform 0.18s, border-color 0.2s;
+      box-shadow: var(--shadow-pop); position: relative;
+    }
+    .week-card:hover { transform: translateY(-6px); border-color: var(--accent-sun); }
+    .week-badge {
+      display: inline-block; background: rgba(255,255,255,0.14);
+      padding: 4px 14px; border-radius: 30px; font-weight: 800; font-size: 0.85rem; margin-bottom: 10px;
+    }
+    .week-card h3 { margin: 8px 0 6px; font-size: 1.35rem; }
+    .week-card p { margin: 0 0 14px; font-size: 0.95rem; color: var(--text-soft); }
+
+    .workspace {
+      display: none; margin-top: 18px; background: var(--bg-card);
+      border: 3px solid rgba(255,255,255,0.15); border-radius: var(--radius-lg);
+      padding: 20px; box-shadow: var(--shadow-pop);
+    }
+    .workspace.active { display: block; }
+
+    .zone-stepper {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px dashed rgba(255,255,255,0.15);
+    }
+    .step-pill {
+      padding: 8px 14px; border-radius: 40px; font-weight: 800; font-size: 0.9rem;
+      background: #0f1736; color: #94a3b8; border: 2px solid transparent; cursor: pointer;
+    }
+    .step-pill.active { background: var(--accent-sun); color: #2b1d00; border-color: #fff; }
+    .step-pill.done { background: #065f46; color: #a7f3d0; }
+
+    .visual-cue-hand {
+      display: inline-block; font-size: 2rem;
+      animation: pointBounce 0.9s infinite ease-in-out;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+    }
+    @keyframes pointBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.15); }
+    }
+
+    .fact-bubble {
+      display: flex; align-items: center; gap: 14px; text-align: left;
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      border: 3px solid #34d399; border-radius: 22px;
+      padding: 14px 18px; margin: 14px auto; max-width: 780px;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.28);
+      animation: popIn 0.35s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .fact-bubble strong { color: #fde047; display: block; font-size: 1.05rem; margin-bottom: 2px; }
+    .fact-bubble p { margin: 0; font-size: 1.08rem; line-height: 1.45; color: #fff; font-weight: 700; }
+
+    /* Cerita Dongeng */
+    .story-stage {
+      background: linear-gradient(180deg, #17275c 0%, #10193d 100%);
+      border-radius: var(--radius-md); padding: 20px; text-align: center;
+    }
+    .story-dots {
+      display: flex; justify-content: center; gap: 8px; margin-bottom: 10px;
+    }
+    .story-dot {
+      width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,0.2);
+    }
+    .story-dot.active { background: var(--accent-sun); transform: scale(1.25); }
+    .story-dot.done { background: var(--accent-green); }
+
+    .story-scene-box {
+      position: relative; min-height: 215px; background: rgba(0,0,0,0.28);
+      border-radius: var(--radius-md); padding: 18px; margin: 14px 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 16px;
+    }
+    .story-target {
+      background: rgba(255,255,255,0.1); border: 3px dashed var(--accent-sun);
+      border-radius: 22px; padding: 14px 20px; cursor: pointer;
+      transition: transform 0.2s, background 0.2s; position: relative; min-width: 150px;
+    }
+    .story-target:hover { transform: scale(1.06); background: rgba(255,190,11,0.2); }
+    .story-target.found {
+      border-style: solid; border-color: var(--accent-green);
+      background: rgba(6, 214, 160, 0.25); transform: scale(1.04);
+    }
+    .story-caption {
+      font-size: 1.22rem; font-weight: 700; line-height: 1.6;
+      max-width: 800px; margin: 0 auto 14px; color: #f8fafc;
+    }
+
+    /* Kosakata */
+    .vocab-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 14px;
+    }
+    .vocab-card {
+      background: var(--bg-panel); border: 3px solid rgba(255,255,255,0.14);
+      border-radius: 20px; padding: 16px 10px; text-align: center; cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .vocab-card:hover { transform: translateY(-4px); border-color: var(--accent-cyan); }
+    .vocab-card.active-vocab { border-color: var(--accent-sun); background: #283b75; }
+    .vocab-card h4 { margin: 10px 0 4px; font-size: 1.2rem; color: var(--accent-sun); }
+
+    /* Simulator */
+    .sim-canvas {
+      position: relative; height: 290px; border-radius: 22px; overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.2); margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.6s ease;
+    }
+    .rain-drop {
+      position: absolute; width: 3px; height: 18px; background: #7dd3fc;
+      top: -20px; border-radius: 3px; animation: rainFall 0.7s linear infinite;
+    }
+    @keyframes rainFall { to { transform: translateY(320px); } }
+    .sim-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+    /* Jeda Gerak */
+    .brain-break-box {
+      background: linear-gradient(135deg, #ff5400, #ffbd00);
+      color: #1e1300; border-radius: 24px; padding: 26px; text-align: center;
+    }
+    .timer-circle {
+      width: 110px; height: 110px; border-radius: 50%; background: #fff;
+      color: #d90429; font-family: 'Fredoka', sans-serif; font-size: 2.4rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin: 14px auto;
+      box-shadow: 0 8px 0 rgba(0,0,0,0.2);
+    }
+
+    /* Tantangan 10 Level */
+    .quiz-progress-dots {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    }
+    .q-dot {
+      width: 24px; height: 24px; border-radius: 50%; font-size: 0.78rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.14); color: #cbd5e1;
+    }
+    .q-dot.active { background: var(--accent-sun); color: #2b1d00; transform: scale(1.15); }
+    .q-dot.done { background: var(--accent-green); color: #033326; }
+
+    .quiz-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px; margin-top: 16px;
+    }
+    .quiz-opt {
+      background: var(--bg-panel); border: 3px solid rgba(255,255,255,0.18);
+      border-radius: 20px; padding: 16px; cursor: pointer; text-align: center;
+      font-size: 1.15rem; font-weight: 800; color: #fff;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      position: relative;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+    }
+    .quiz-opt:hover { transform: scale(1.03); border-color: var(--accent-sun); }
+    .quiz-opt.selected-good {
+      border-color: var(--accent-green); background: rgba(6, 214, 160, 0.25);
+    }
+    .quiz-opt.locked { pointer-events: none; opacity: 0.88; }
+    .order-badge {
+      position: absolute; top: 10px; right: 10px;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--accent-sun); color: #2b1d00;
+      font-family: 'Fredoka', sans-serif; font-size: 1.1rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.3);
+    }
+    .shake { animation: shakeAnim 0.4s; }
+    @keyframes shakeAnim {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* Studio Kreasi */
+    .studio-layout { display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+    @media (max-width: 760px) { .studio-layout { grid-template-columns: 1fr; } }
+    .sticker-palette {
+      background: var(--bg-panel); border-radius: 20px; padding: 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start;
+    }
+    .sticker-btn {
+      background: rgba(255,255,255,0.1); border: 2px solid transparent;
+      border-radius: 14px; padding: 8px; cursor: pointer; text-align: center;
+    }
+    .sticker-btn:hover { border-color: var(--accent-sun); background: rgba(255,255,255,0.2); }
+    .creative-board {
+      position: relative; height: 340px; border-radius: 22px; overflow: hidden;
+      border: 4px solid var(--accent-cyan);
+      background: linear-gradient(180deg, #1d3557 0%, #457b9d 100%);
+      touch-action: none;
+    }
+    .placed-sticker {
+      position: absolute; cursor: grab; transform-origin: center;
+      filter: drop-shadow(0 5px 6px rgba(0,0,0,0.4));
+    }
+    .placed-sticker:active { cursor: grabbing; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(5, 8, 22, 0.82);
+      z-index: 99; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-card); border: 3px solid var(--accent-sun);
+      border-radius: 26px; max-width: 620px; width: 100%; padding: 24px;
+      max-height: 88vh; overflow-y: auto; position: relative;
+    }
+    .modal-card h2 { margin-top: 0; color: var(--accent-sun); }
+    .badge-shelf {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px;
+    }
+    .passport-item {
+      background: var(--bg-panel); border-radius: 16px; padding: 14px; text-align: center;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+    .passport-item.unlocked { border-color: var(--accent-green); background: rgba(6,214,160,0.15); }
+    .custom-art-img { object-fit: contain; border-radius: 16px; }
+  </style>
+</head>
+<body>
+  <div class="stars-bg"></div>
+  <div class="app-shell">
+    <header>
+      <div class="brand" onclick="goHome()">
+        <div id="brand-logo"></div>
+        <div>
+          <h1>Penjelajah Alam Semesta</h1>
+          <span>Media Belajar Interaktif Anak TK B (Usia 5–6 Tahun)</span>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="btn btn-cyan" onclick="openModal('modal-petunjuk')">📖 Petunjuk</button>
+        <button class="btn btn-purple" onclick="openModal('modal-tujuan')">🎯 Tujuan</button>
+        <button class="btn btn-sun" onclick="openModal('modal-paspor')">🏅 Paspor</button>
+        <button class="btn btn-slate" onclick="openModal('modal-pengembang')">👩‍🏫 Pengembang</button>
+      </div>
+    </header>
+
+    <div style="text-align:center;">
+      <div id="audio-bar" class="audio-bar">
+        <div class="wave"><span></span><span></span><span></span></div>
+        <span id="audio-label">Kak Nara sedang berbicara...</span>
+        <button class="btn btn-slate" style="padding:4px 12px; font-size:0.85rem;" onclick="stopAllAudio()">⏹ Hentikan</button>
+      </div>
+    </div>
+
+    <main id="home-view">
+      <section class="hero-card">
+        <div>
+          <h2>Halo, Penjelajah Cilik! 🚀</h2>
+          <p>Ayo bertualang bersama <strong>Kak Nara</strong> mengenal cuaca di sekitar rumah, benda-benda di langit, dan planet di tata surya melalui cerita dongeng, simulator ajaib, 10 tantangan seru, dan studio kreasi!</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:inherit;">
+            <button class="btn btn-sun btn-lg" onclick="startWeek(0)">▶ Mulai Petualangan</button>
+            <button class="btn btn-pink btn-lg" onclick="playWelcomeVoice()">🔊 Sapaan Kak Nara</button>
+          </div>
+        </div>
+        <div style="text-align:center;" id="hero-mascot"></div>
+      </section>
+
+      <section class="weeks-grid" id="weeks-container"></section>
+    </main>
+
+    <section id="workspace-view" class="workspace">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <button class="btn btn-slate" onclick="goHome()">⬅ Kembali ke Peta</button>
+        <h2 id="ws-title" style="margin:0; color:var(--accent-sun);">Minggu 1</h2>
+        <button class="btn btn-pink" onclick="replayCurrentAudio()">🔊 Dengarkan Lagi</button>
+      </div>
+
+      <div class="zone-stepper" id="zone-stepper"></div>
+      <div id="zone-content"></div>
+    </section>
+  </div>
+
+  <!-- Modal Petunjuk -->
+  <div id="modal-petunjuk" class="modal-backdrop" onclick="closeModalOnBg(event, 'modal-petunjuk')">
+    <div class="modal-card">
+      <h2>📖 Petunjuk Penggunaan (Guru & Anak)</h2>
+      <ul style="line-height:1.7; font-size:1.05rem;">
+        <li><strong>Durasi 40 Menit per Pertemuan:</strong> Dirancang untuk pembelajaran klasikal maupun kelompok kecil dengan 7 tahap interaktif lengkap.</li>
+        <li><strong>Tantangan 10 Level Variatif:</strong> Meliputi 3 tebak gambar cerita, 2 tebak suara misteri, 2 misi kumpulkan 2 benda, 2 detektif pencari perbedaan ("yang mana bukan"), dan 1 misi urutan kejadian 1-2-3.</li>
+        <li><strong>Umpan Balik Penuh:</strong> Setiap penjelasan Kak Nara selalu selesai dibacakan hingga kata terakhir sebelum otomatis berpindah ke tahap berikutnya.</li>
+      </ul>
+      <button class="btn btn-sun" onclick="closeModal('modal-petunjuk')">Siap Mengerti!</button>
+    </div>
+  </div>
+
+  <!-- Modal Tujuan -->
+  <div id="modal-tujuan" class="modal-backdrop" onclick="closeModalOnBg(event, 'modal-tujuan')">
+    <div class="modal-card">
+      <h2>🎯 Tujuan & Indikator Pembelajaran</h2>
+      <p><strong>Sasaran:</strong> Anak Usia Dini Kelompok TK B (Usia 5–6 Tahun)</p>
+      <ul style="line-height:1.65;">
+        <li><strong>Minggu 1 (Mengenal Cuaca):</strong> Anak mengenal ciri cuaca cerah, hujan, berawan, dan berangin serta urutan perubahan cuaca.</li>
+        <li><strong>Minggu 2 (Benda-Benda di Langit):</strong> Anak membedakan benda langit siang dan malam serta ciri matahari, bulan, bintang, awan, dan pelangi.</li>
+        <li><strong>Minggu 3 (Mengenal Planet):</strong> Anak mengenal ciri unik Planet Bumi, Mars, dan Saturnus di tata surya.</li>
+        <li><strong>Minggu 4 (Misi Besar Alam Semesta):</strong> Anak mengulas kembali seluruh pengetahuan cuaca, langit, dan planet secara menyeluruh.</li>
+      </ul>
+      <button class="btn btn-cyan" onclick="closeModal('modal-tujuan')">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Modal Paspor -->
+  <div id="modal-paspor" class="modal-backdrop" onclick="closeModalOnBg(event, 'modal-paspor')">
+    <div class="modal-card">
+      <h2>🏅 Paspor Penjelajah Cilik</h2>
+      <p>Kumpulkan keempat lencana dengan menyelesaikan setiap minggu petualangan!</p>
+      <div class="badge-shelf" id="passport-grid"></div>
+      <div style="margin-top:16px;">
+        <button class="btn btn-sun" onclick="closeModal('modal-paspor')">Tutup Paspor</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengembang -->
+  <div id="modal-pengembang" class="modal-backdrop" onclick="closeModalOnBg(event, 'modal-pengembang')">
+    <div class="modal-card">
+      <h2>👩‍🏫 Informasi Pengembang Media</h2>
+      <table style="width:100%; border-collapse:collapse; line-height:1.8; font-size:1.02rem;">
+        <tr><td style="width:170px; color:var(--text-soft);">Pengembang</td><td><strong>Azizah Aulia (23010684032)</strong></td></tr>
+        <tr><td style="color:var(--text-soft);">Dosen Pengampu</td><td><strong>Fatiha Khoirotunnisa Elfahmi, M.Ed., M.Pd.</strong></td></tr>
+        <tr><td style="color:var(--text-soft);">Mata Kuliah</td><td>Edu-Tech for Young Children</td></tr>
+        <tr><td style="color:var(--text-soft);">Program Studi</td><td>S1 PG-PAUD — Universitas Negeri Surabaya (2026)</td></tr>
+        <tr><td style="color:var(--text-soft);">Karakter Utama</td><td>Kak Nara</td></tr>
+        <tr><td style="color:var(--text-soft);">Teknologi & AI</td><td>HTML5, CSS3, JavaScript & Gemini</td></tr>
+      </table>
+      <div style="margin-top:18px;">
+        <button class="btn btn-purple" onclick="closeModal('modal-pengembang')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. ASET GAMBAR HYBRID (SIAP GAMBAR REALISTIS DI FOLDER gambar/)
+       ===================================================================== */
+    const SVG_FALLBACK = {
+      nara: `<svg width="96" height="96" viewBox="0 0 120 120">
+        <circle cx="60" cy="62" r="46" fill="#f472b6" stroke="#fff" stroke-width="5"/>
+        <circle cx="60" cy="60" r="33" fill="#fde68a"/>
+        <path d="M28 56 Q34 26 60 26 Q86 26 92 56 Q82 40 60 42 Q38 40 28 56 Z" fill="#4a2c2a"/>
+        <circle cx="84" cy="36" r="7" fill="#ffbe0b" stroke="#fff" stroke-width="2"/>
+        <circle cx="48" cy="58" r="4.5" fill="#1e293b"/><circle cx="72" cy="58" r="4.5" fill="#1e293b"/>
+        <circle cx="49.5" cy="56.5" r="1.5" fill="#fff"/><circle cx="73.5" cy="56.5" r="1.5" fill="#fff"/>
+        <circle cx="41" cy="65" r="4" fill="#fb7185" opacity="0.55"/>
+        <circle cx="79" cy="65" r="4" fill="#fb7185" opacity="0.55"/>
+        <path d="M51 67 Q60 75 69 67" stroke="#be185d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>`,
+      sun: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="26" fill="#ffbe0b" stroke="#fb5607" stroke-width="4"/>
+        <g stroke="#ffbe0b" stroke-width="6" stroke-linecap="round">
+          <line x1="50" y1="8" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="92"/>
+          <line x1="8" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="92" y2="50"/>
+          <line x1="20" y1="20" x2="27" y2="27"/><line x1="73" y1="73" x2="80" y2="80"/>
+          <line x1="80" y1="20" x2="73" y2="27"/><line x1="27" y1="73" x2="20" y2="80"/>
+        </g>
+        <circle cx="42" cy="47" r="3" fill="#332100"/><circle cx="58" cy="47" r="3" fill="#332100"/>
+        <path d="M43 56 Q50 63 57 56" stroke="#332100" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>`,
+      rain: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <path d="M28 56 H74 A16 16 0 0 0 72 24 A22 22 0 0 0 30 28 A15 15 0 0 0 28 56 Z" fill="#94a3b8"/>
+        <line x1="35" y1="64" x2="30" y2="80" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+        <line x1="52" y1="64" x2="47" y2="84" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+        <line x1="69" y1="64" x2="64" y2="80" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+      </svg>`,
+      cloud: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <path d="M25 65 H76 A17 17 0 0 0 74 31 A24 24 0 0 0 28 35 A16 16 0 0 0 25 65 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+        <circle cx="44" cy="49" r="3" fill="#334155"/><circle cx="60" cy="49" r="3" fill="#334155"/>
+        <path d="M47 56 Q52 60 57 56" stroke="#334155" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>`,
+      wind: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <path d="M15 38 H68 A10 10 0 1 0 58 26" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/>
+        <path d="M12 54 H78 A11 11 0 1 1 68 68" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+        <path d="M22 70 H54" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+      </svg>`,
+      rainbow: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <path d="M14 74 A36 36 0 0 1 86 74" fill="none" stroke="#ef4444" stroke-width="7"/>
+        <path d="M21 74 A29 29 0 0 1 79 74" fill="none" stroke="#f59e0b" stroke-width="7"/>
+        <path d="M28 74 A22 22 0 0 1 72 74" fill="none" stroke="#10b981" stroke-width="7"/>
+        <path d="M35 74 A15 15 0 0 1 65 74" fill="none" stroke="#3b82f6" stroke-width="7"/>
+      </svg>`,
+      umbrella: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <path d="M16 50 A34 34 0 0 1 84 50 Z" fill="#ff006e"/>
+        <path d="M50 50 V78 A7 7 0 0 1 36 78" fill="none" stroke="#ffbe0b" stroke-width="5" stroke-linecap="round"/>
+      </svg>`,
+      moon: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <path d="M62 18 A32 32 0 1 0 82 70 A25 25 0 1 1 62 18 Z" fill="#fde047"/>
+      </svg>`,
+      star: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <polygon points="50,12 61,37 88,40 68,58 74,85 50,71 26,85 32,58 12,40 39,37" fill="#ffbe0b" stroke="#fb5607" stroke-width="3"/>
+      </svg>`,
+      earth: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="34" fill="#0284c7"/>
+        <path d="M32 30 Q46 25 52 38 Q42 48 30 44 Z" fill="#10b981"/>
+        <path d="M54 52 Q70 48 72 64 Q58 74 48 64 Z" fill="#10b981"/>
+      </svg>`,
+      saturn: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="23" fill="#f59e0b"/>
+        <ellipse cx="50" cy="50" rx="43" ry="12" fill="none" stroke="#fde68a" stroke-width="6" transform="rotate(-18 50 50)"/>
+      </svg>`,
+      mars: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="32" fill="#ea580c"/>
+        <circle cx="38" cy="40" r="6" fill="#9a3412"/><circle cx="62" cy="58" r="8" fill="#9a3412"/>
+      </svg>`,
+      rocket: `<svg width="86" height="86" viewBox="0 0 100 100">
+        <path d="M50 12 C68 30 70 56 64 72 H36 C30 56 32 30 50 12 Z" fill="#f8fafc"/>
+        <path d="M50 12 C58 20 62 28 63 34 H37 C38 28 42 20 50 12 Z" fill="#ef4444"/>
+        <circle cx="50" cy="48" r="9" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+        <polygon points="36,60 22,76 36,72" fill="#ef4444"/>
+        <polygon points="64,60 78,76 64,72" fill="#ef4444"/>
+        <polygon points="42,72 50,90 58,72" fill="#ffbe0b"/>
+      </svg>`
+    };
+
+    function renderArt(key, size = 86) {
+      const uid = 'art_' + key + '_' + Math.floor(Math.random() * 100000);
+      const fallbackHtml = (SVG_FALLBACK[key] || SVG_FALLBACK.star)
+        .replace(/width="\d+"/, `width="${size}"`)
+        .replace(/height="\d+"/, `height="${size}"`);
+
+      return `
+        <span id="${uid}" style="display:inline-flex; align-items:center; justify-content:center;">
+          <img src="gambar/${key}.png" alt="${key}" class="custom-art-img"
+               style="width:${size}px; height:${size}px;"
+               onerror="this.parentElement.innerHTML = decodeURIComponent('${encodeURIComponent(fallbackHtml)}')" />
+        </span>
+      `;
+    }
+
+    /* =====================================================================
+       2. SISTEM SUARA KAK NARA (SUARA PEREMPUAN BAHASA INDONESIA OTOMATIS)
+       ===================================================================== */
+    let activeAudioEl = null;
+    let lastAudioConfig = null;
+    let advanceTimeout = null;
+
+    function playHybridVoice(fileKey, fallbackText, onFinishedCallback = null) {
+      stopAllAudio();
+      lastAudioConfig = { fileKey, fallbackText };
+      const bar = document.getElementById('audio-bar');
+      const label = document.getElementById('audio-label');
+      bar.classList.add('active');
+      label.textContent = 'Kak Nara sedang berbicara...';
+
+      const finishHandler = () => {
+        bar.classList.remove('active');
+        if (typeof onFinishedCallback === 'function') {
+          onFinishedCallback();
+        }
+      };
+
+      const audioPath = `audio/${fileKey}.mp3`;
+      const audio = new Audio(audioPath);
+      activeAudioEl = audio;
+
+      let fallbackTriggered = false;
+      const runFallback = () => {
+        if (fallbackTriggered) return;
+        fallbackTriggered = true;
+        activeAudioEl = null;
+        speakFallbackIndonesian(fallbackText, finishHandler);
+      };
+
+      audio.onended = finishHandler;
+      audio.onerror = runFallback;
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(runFallback);
+      }
+    }
+
+    function speakFallbackIndonesian(text, onFinishedCallback = null) {
+      const bar = document.getElementById('audio-bar');
+      if (!('speechSynthesis' in window)) {
+        bar.classList.remove('active');
+        if (onFinishedCallback) setTimeout(onFinishedCallback, 2500);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      utter.rate = 0.94;
+
+      const voices = window.speechSynthesis.getVoices();
+      const femaleIdVoice =
+        voices.find(v => v.lang.toLowerCase().includes('id') && (
+          v.name.includes('Gadis') ||
+          v.name.includes('Female') ||
+          v.name.includes('Perempuan') ||
+          v.name.includes('Putri') ||
+          v.name.includes('Google Bahasa Indonesia')
+        ));
+
+      const anyIdVoice = voices.find(v => v.lang.toLowerCase().includes('id'));
+
+      if (femaleIdVoice) {
+        utter.voice = femaleIdVoice;
+        utter.pitch = 1.25;
+      } else if (anyIdVoice) {
+        utter.voice = anyIdVoice;
+        // Jika hanya tersedia suara laki-laki bawaan (seperti Microsoft Andika), naikkan pitch agar terdengar seperti suara perempuan muda
+        utter.pitch = 1.68;
+      } else {
+        utter.pitch = 1.65;
+      }
+
+      let doneCalled = false;
+      const done = () => {
+        if (doneCalled) return;
+        doneCalled = true;
+        bar.classList.remove('active');
+        if (typeof onFinishedCallback === 'function') onFinishedCallback();
+      };
+
+      utter.onend = done;
+      utter.onerror = done;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopAllAudio() {
+      clearTimeout(advanceTimeout);
+      if (activeAudioEl) {
+        activeAudioEl.pause();
+        activeAudioEl.currentTime = 0;
+        activeAudioEl = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('audio-bar').classList.remove('active');
+    }
+
+    function replayCurrentAudio() {
+      if (lastAudioConfig) playHybridVoice(lastAudioConfig.fileKey, lastAudioConfig.fallbackText);
+    }
+
+    function playWelcomeVoice() {
+      playHybridVoice('sapaan_awal', 'Halo, Penjelajah Cilik! Ayo bertualang bersama Kak Nara mengenal cuaca di sekitar rumah, benda-benda di langit, dan planet di tata surya!');
+    }
+
+    function playChime(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        if (type === 'good') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.12);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.24);
+          gain.gain.setValueAtTime(0.25, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.45);
+          osc.start(); osc.stop(ctx.currentTime + 0.45);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(260, ctx.currentTime);
+          osc.frequency.linearRampToValueAtTime(210, ctx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.2, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.28);
+          osc.start(); osc.stop(ctx.currentTime + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    // Efek Bunyi Suara Misteri untuk Tantangan Level 4 & 5
+    function playMysterySoundEffect(soundType) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (soundType === 'rain_sound') {
+          const bufferSize = ctx.sampleRate * 1.5;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.18;
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1200;
+          noise.connect(filter); filter.connect(ctx.destination);
+          noise.start();
+        } else if (soundType === 'wind_sound') {
+          const bufferSize = ctx.sampleRate * 1.6;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.22;
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(220, ctx.currentTime);
+          filter.frequency.linearRampToValueAtTime(580, ctx.currentTime + 0.8);
+          filter.frequency.linearRampToValueAtTime(200, ctx.currentTime + 1.5);
+          noise.connect(filter); filter.connect(ctx.destination);
+          noise.start();
+        } else if (soundType === 'rocket_sound') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(120, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(680, ctx.currentTime + 1.3);
+          gain.gain.setValueAtTime(0.2, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.4);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 1.4);
+        } else if (soundType === 'twinkle_sound') {
+          [880, 1174, 1318, 1760, 2093].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.22);
+            gain.gain.setValueAtTime(0.2, ctx.currentTime + i * 0.22);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.22 + 0.35);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.22);
+            osc.stop(ctx.currentTime + i * 0.22 + 0.35);
+          });
+        } else if (soundType === 'sun_sound') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.18);
+            gain.gain.setValueAtTime(0.22, ctx.currentTime + i * 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.18 + 0.4);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.18);
+            osc.stop(ctx.currentTime + i * 0.18 + 0.4);
+          });
+        }
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       3. DATA KURIKULUM 4 MINGGU — 10 LEVEL TANTANGAN VARIATIF PER MINGGU
+       ===================================================================== */
+    const CURRICULUM = [
+      {
+        id: 'm1',
+        weekLabel: 'Minggu 1',
+        title: 'Mengenal Cuaca',
+        desc: 'Cerah, Hujan, Berawan & Berangin',
+        icon: 'sun',
+        badgeName: 'Penjaga Cuaca Hebat',
+        stories: [
+          {
+            audioKey: 'm1_cerita1',
+            text: 'Pagi hari yang indah, Kak Nara melangkah keluar dari pintu rumah untuk jalan-jalan pagi. Di atas sana, matahari bersinar cerah menghangatkan halaman rumah. Coba sentuh matahari yang bersinar cerah itu!',
+            targets: [{
+              id: 't1', label: 'Matahari Cerah', icon: 'sun', factAudio: 'fakta_matahari',
+              fact: 'Tahukah kamu? Matahari adalah bola cahaya raksasa yang memberi kehangatan dan vitamin D supaya tubuh kita sehat!'
+            }]
+          },
+          {
+            audioKey: 'm1_cerita2',
+            text: 'Saat Kak Nara berjalan menuju taman di depan rumah, angin bertiup sepoi-sepoi menggoyangkan daun-daun pohon dan rambut Kak Nara. Rasanya sejuk sekali! Ayo sentuh angin sepoi-sepoi itu!',
+            targets: [{
+              id: 't1', label: 'Angin Sepoi', icon: 'wind', factAudio: 'fakta_angin',
+              fact: 'Wah, sejuknya! Angin adalah udara yang bergerak. Angin bisa menerbangkan layang-layang dan menyejukkan udara panas!'
+            }]
+          },
+          {
+            audioKey: 'm1_cerita3',
+            text: 'Tidak lama kemudian, angin membawa awan-awan putih berkumpul di langit sehingga sinar matahari tertutup dan cuaca menjadi teduh berawan. Coba sentuh awan putih di atas!',
+            targets: [{
+              id: 't1', label: 'Awan Putih', icon: 'cloud', factAudio: 'fakta_awan',
+              fact: 'Keren! Awan di langit itu terbuat dari jutaan titik-titik air kecil yang berkumpul dan melayang ringan seperti kapas!'
+            }]
+          },
+          {
+            audioKey: 'm1_cerita4',
+            text: 'Wah, awan putih tadi berubah menjadi gelap dan rintik hujan mulai turun membasahi jalanan! Kak Nara segera membuka payungnya agar bajunya tidak basah. Ayo sentuh payung dan awan hujannya!',
+            targets: [
+              {
+                id: 't1', label: 'Awan Hujan', icon: 'rain', factAudio: 'fakta_hujan',
+                fact: 'Saat awan sudah penuh dengan titik air yang berat, airnya jatuh ke bumi menjadi hujan untuk menyirami tanaman!'
+              },
+              {
+                id: 't2', label: 'Payung', icon: 'umbrella', factAudio: 'fakta_payung',
+                fact: 'Pintar! Payung dan jas hujan melindungi tubuh kita dari air hujan supaya kita tidak kedinginan atau sakit!'
+              }
+            ]
+          },
+          {
+            audioKey: 'm1_cerita5',
+            text: 'Dari balik payungnya, Kak Nara melihat bunga-bunga di halaman tampak segar disiram air hujan, dan seekor katak kecil melompat riang di genangan air. Sentuh lagi awan hujannya ya!',
+            targets: [{
+              id: 't1', label: 'Hujan Segar', icon: 'rain', factAudio: 'fakta_manfaat_hujan',
+              fact: 'Air hujan sangat bermanfaat! Pohon, bunga, dan hewan-hewan membutuhkan air hujan untuk minum dan tumbuh subur!'
+            }]
+          },
+          {
+            audioKey: 'm1_cerita6',
+            text: 'Akhirnya hujan pun berhenti dan matahari kembali bersinar! Tiba-tiba di langit muncul lengkungan pelangi warna-warni yang cantik sekali. Ayo sentuh pelangi indah itu!',
+            targets: [{
+              id: 't1', label: 'Pelangi Cantik', icon: 'rainbow', factAudio: 'fakta_pelangi',
+              fact: 'Indah sekali! Pelangi muncul saat cahaya matahari mengenai sisa tetesan air hujan, menghasilkan tujuh warna yang cantik!'
+            }]
+          },
+          {
+            audioKey: 'm1_cerita7',
+            text: 'Kak Nara pun pulang ke rumah dengan hati gembira karena hari ini sudah merasakan cuaca cerah, berangin, berawan, hingga hujan dan pelangi! Sentuh Kak Nara untuk lanjut bermain kata!',
+            targets: [{
+              id: 't1', label: 'Kak Nara', icon: 'nara', factAudio: 'fakta_nara_m1',
+              fact: 'Hebat! Kamu sudah menemani Kak Nara mengamati semua perubahan cuaca hari ini dengan penuh semangat!'
+            }]
+          }
+        ],
+        vocab: [
+          { word: 'Cerah', key: 'kata_cerah', icon: 'sun', info: 'Cerah artinya langit terang dan matahari bersinar hangat tanpa tertutup mendung.' },
+          { word: 'Hujan', key: 'kata_hujan', icon: 'rain', info: 'Hujan adalah titik-titik air yang turun dari awan mendung untuk menyirami bumi.' },
+          { word: 'Berawan', key: 'kata_berawan', icon: 'cloud', info: 'Berawan artinya banyak awan putih melayang di langit sehingga cuaca terasa teduh.' },
+          { word: 'Berangin', key: 'kata_berangin', icon: 'wind', info: 'Berangin artinya udara bertiup kencang dan membuat daun-daun pohon bergoyang.' },
+          { word: 'Pelangi', key: 'kata_pelangi', icon: 'rainbow', info: 'Pelangi adalah lengkungan tujuh warna indah yang muncul setelah hujan reda.' },
+          { word: 'Payung', key: 'kata_payung', icon: 'umbrella', info: 'Payung adalah alat pelindung yang kita pegang agar kepala dan baju tidak basah saat hujan.' }
+        ],
+        brainBreak: {
+          audioKey: 'jeda_m1',
+          prompt: 'Ayo semuanya berdiri! Tirukan gerakan pohon di halaman rumah yang tertiup angin ke kiri dan ke kanan, lalu melompat riang seperti katak saat hujan!'
+        },
+        quizzes: [
+          {
+            type: 'single', level: 'Level 1 — Tebak Gambar Cerita', audioKey: 'kuis_m1_1',
+            q: 'Saat Kak Nara kehujanan di luar rumah, benda apa yang dipakai agar tidak basah?', ans: 0,
+            explainRight: 'Benar! Payung melindungi tubuh Kak Nara dari tetesan air hujan agar tetap kering.',
+            explainWrong: 'Hampir tepat! Matahari bersinar saat cerah, kalau saat hujan kita memakai payung.',
+            opts: [{ label: 'Payung', icon: 'umbrella' }, { label: 'Matahari', icon: 'sun' }]
+          },
+          {
+            type: 'single', level: 'Level 2 — Tebak Gambar Cerita', audioKey: 'kuis_m1_2',
+            q: 'Langit berwarna biru terang dan matahari bersinar hangat disebut cuaca apa?', ans: 1,
+            explainRight: 'Pintar sekali! Saat matahari bersinar terang tanpa hujan, itu disebut cuaca cerah.',
+            explainWrong: 'Yuk ingat lagi! Kalau air turun dari langit itu hujan, kalau matahari bersinar namanya cerah.',
+            opts: [{ label: 'Hujan', icon: 'rain' }, { label: 'Cerah', icon: 'sun' }]
+          },
+          {
+            type: 'single', level: 'Level 3 — Tebak Gambar Cerita', audioKey: 'kuis_m1_3',
+            q: 'Setelah hujan reda dan matahari bersinar lagi, apa yang muncul melengkung di langit?', ans: 0,
+            explainRight: 'Luar biasa! Pelangi warna-warni muncul saat sinar matahari menyinari sisa air hujan.',
+            explainWrong: 'Coba lagi ya! Angin tidak terlihat warnanya, sedangkan yang warna-warni di langit adalah pelangi.',
+            opts: [{ label: 'Pelangi', icon: 'rainbow' }, { label: 'Angin', icon: 'wind' }]
+          },
+          {
+            type: 'sound', level: 'Level 4 — Tebak Suara Misteri', audioKey: 'kuis_m1_4',
+            soundType: 'rain_sound',
+            q: 'Dengarkan suara rintik-rintik ini! Suara cuaca apakah itu?', ans: 1,
+            explainRight: 'Tepat sekali! Suara gemericik rintik-rintik tadi adalah suara air hujan yang turun ke bumi.',
+            explainWrong: 'Coba dengarkan lagi tombol suaranya ya! Itu suara titik air jatuh dari langit saat hujan.',
+            opts: [{ label: 'Matahari Cerah', icon: 'sun' }, { label: 'Turun Hujan', icon: 'rain' }, { label: 'Pelangi', icon: 'rainbow' }]
+          },
+          {
+            type: 'sound', level: 'Level 5 — Tebak Suara Misteri', audioKey: 'kuis_m1_5',
+            soundType: 'wind_sound',
+            q: 'Wuuusss! Dengarkan suara hembusan udara yang menggoyangkan daun pohon ini! Cuaca apakah itu?', ans: 2,
+            explainRight: 'Hebat! Suara wuuusss itu adalah cuaca berangin yang membuat daun pohon bergoyang.',
+            explainWrong: 'Coba tekan lagi tombol suaranya! Suara udara bertiup kencang itu adalah berangin.',
+            opts: [{ label: 'Payung', icon: 'umbrella' }, { label: 'Matahari', icon: 'sun' }, { label: 'Berangin', icon: 'wind' }]
+          },
+          {
+            type: 'multi', level: 'Level 6 — Kumpulkan 2 Benda', audioKey: 'kuis_m1_6',
+            q: 'Ayo pilih 2 gambar yang berhubungan saat cuaca sedang hujan!', ansList: [0, 2],
+            explainRight: 'Luar biasa! Saat awan hujan menurunkan air, kita memakai payung agar tidak basah.',
+            explainWrong: 'Ingat ya, cari 2 benda yang ada saat cuaca hujan: awan hujan dan payung!',
+            opts: [{ label: 'Awan Hujan', icon: 'rain' }, { label: 'Matahari Terik', icon: 'sun' }, { label: 'Payung', icon: 'umbrella' }]
+          },
+          {
+            type: 'multi', level: 'Level 7 — Kumpulkan 2 Benda', audioKey: 'kuis_m1_7',
+            q: 'Setelah hujan berhenti, 2 benda indah apa yang tampak di langit siang?', ansList: [0, 1],
+            explainRight: 'Pintar! Matahari kembali bersinar dan memunculkan pelangi warna-warni di langit.',
+            explainWrong: 'Cari 2 benda di langit siang setelah hujan: matahari dan pelangi!',
+            opts: [{ label: 'Matahari', icon: 'sun' }, { label: 'Pelangi', icon: 'rainbow' }, { label: 'Bulan Malam', icon: 'moon' }]
+          },
+          {
+            type: 'odd', level: 'Level 8 — Detektif Yang Mana BUKAN?', audioKey: 'kuis_m1_8',
+            q: 'Perhatikan 3 gambar ini! Manakah yang BUKAN jenis cuaca di langit?', ans: 2,
+            explainRight: 'Cerdas! Hujan dan cerah adalah cuaca, sedangkan roket adalah kendaraan luar angkasa.',
+            explainWrong: 'Coba amati lagi! Hujan dan cerah itu cuaca, cari yang bukan cuaca ya!',
+            opts: [{ label: 'Cuaca Hujan', icon: 'rain' }, { label: 'Cuaca Cerah', icon: 'sun' }, { label: 'Roket', icon: 'rocket' }]
+          },
+          {
+            type: 'odd', level: 'Level 9 — Detektif Yang Mana BUKAN?', audioKey: 'kuis_m1_9',
+            q: 'Lihat gambar di bawah! Manakah yang BUKAN berada di atas langit?', ans: 1,
+            explainRight: 'Betul sekali! Awan dan matahari ada di langit, sedangkan payung kita pegang di tangan.',
+            explainWrong: 'Ingat ya, awan dan matahari melayang di atas langit, mana benda yang dipegang tangan?',
+            opts: [{ label: 'Awan Putih', icon: 'cloud' }, { label: 'Payung', icon: 'umbrella' }, { label: 'Matahari', icon: 'sun' }]
+          },
+          {
+            type: 'order', level: 'Level 10 — Misi Urutan Kejadian 1-2-3', audioKey: 'kuis_m1_10',
+            q: 'Ayo urutkan kejadian alam dari awal sampai akhir! Sentuh urutan ke-1, ke-2, lalu ke-3:',
+            correctOrder: [1, 0, 2],
+            explainRight: 'Sempurna! Urutannya: 1. Awan berkumpul, 2. Turun hujan, 3. Muncul pelangi setelah hujan!',
+            explainWrong: 'Yuk ulangi urutannya pelan-pelan: Pertama awan berkumpul, kedua turun hujan, ketiga pelangi!',
+            opts: [
+              { label: 'Turun Hujan', icon: 'rain' },
+              { label: 'Awan Berkumpul', icon: 'cloud' },
+              { label: 'Muncul Pelangi', icon: 'rainbow' }
+            ]
+          }
+        ],
+        stickers: ['sun', 'rain', 'cloud', 'wind', 'rainbow', 'umbrella', 'nara']
+      },
+      {
+        id: 'm2',
+        weekLabel: 'Minggu 2',
+        title: 'Benda-Benda di Langit',
+        desc: 'Langit Siang & Langit Malam',
+        icon: 'moon',
+        badgeName: 'Pengamat Langit Bintang',
+        stories: [
+          {
+            audioKey: 'm2_cerita1',
+            text: 'Siang hari ini Kak Nara duduk di teras rumah sambil memandang ke atas langit yang luas. Di langit siang yang terang benderang, tampak matahari bersinar gagah. Ayo sentuh matahari siang!',
+            targets: [{
+              id: 't1', label: 'Matahari', icon: 'sun', factAudio: 'fakta_matahari_siang',
+              fact: 'Fakta seru! Matahari sebenarnya adalah sebuah bintang besar yang paling dekat dengan bumi, sehingga cahayanya menerangi seluruh siang hari!'
+            }]
+          },
+          {
+            audioKey: 'm2_cerita2',
+            text: 'Di dekat matahari, awan-awan putih berjalan pelan tertiup angin seperti kapas lembut yang terbang di angkasa. Coba sentuh awan putih di langit siang!',
+            targets: [{
+              id: 't1', label: 'Awan Putih', icon: 'cloud', factAudio: 'fakta_awan_bentuk',
+              fact: 'Tahukah kamu? Bentuk awan selalu berubah-ubah karena tertiup angin, kadang mirip kelinci, kapal, atau gulali kapas!'
+            }]
+          },
+          {
+            audioKey: 'm2_cerita3',
+            text: 'Waktu terus berjalan hingga sore berganti malam. Langit di atas rumah Kak Nara berubah gelap, dan muncullah bulan sabit berwarna kuning lembut. Ayo sentuh bulan sabit!',
+            targets: [{
+              id: 't1', label: 'Bulan Sabit', icon: 'moon', factAudio: 'fakta_bulan',
+              fact: 'Menarik sekali! Bulan tidak punya cahaya sendiri, ia bersinar cantik di malam hari karena memantulkan cahaya dari matahari!'
+            }]
+          },
+          {
+            audioKey: 'm2_cerita4',
+            text: 'Tidak sendirian, bulan ditemani oleh ribuan bintang kecil yang berkelap-kelip cantik di langit malam. Coba sentuh bintang yang bersinar itu!',
+            targets: [{
+              id: 't1', label: 'Bintang', icon: 'star', factAudio: 'fakta_bintang',
+              fact: 'Wah, berkilau! Bintang terlihat kecil karena letaknya sangat jauh di luar angkasa, padahal ukuran aslinya sangat besar!'
+            }]
+          },
+          {
+            audioKey: 'm2_cerita5',
+            text: 'Kak Nara mengambil teropong kesayangannya dari dalam rumah untuk melihat bulan dan bintang lebih dekat sebelum waktu tidur tiba. Sentuh bulan dan bintangnya ya!',
+            targets: [
+              {
+                id: 't1', label: 'Bulan', icon: 'moon', factAudio: 'fakta_bulan_bentuk',
+                fact: 'Bentuk bulan berubah-ubah setiap malam, kadang melengkung seperti pisang sabit, kadang bulat penuh seperti purnama!'
+              },
+              {
+                id: 't2', label: 'Bintang', icon: 'star', factAudio: 'fakta_bintang_malam',
+                fact: 'Bintang selalu ada di langit, tetapi kita baru bisa melihat kelap-kelipnya saat langit malam sudah gelap!'
+              }
+            ]
+          },
+          {
+            audioKey: 'm2_cerita6',
+            text: 'Setelah tidur nyenyak semalaman, pagi pun tiba! Bulan dan bintang berpamitan, lalu matahari terbit kembali menyinari halaman rumah Kak Nara. Sentuh matahari pagi!',
+            targets: [{
+              id: 't1', label: 'Matahari Pagi', icon: 'sun', factAudio: 'fakta_matahari_terbit',
+              fact: 'Matahari selalu terbit dari arah timur di pagi hari dan terbenam di arah barat saat sore hari!'
+            }]
+          },
+          {
+            audioKey: 'm2_cerita7',
+            text: 'Sekarang Kak Nara sudah tahu benda apa saja yang ada di langit siang dan langit malam. Ayo sentuh Kak Nara untuk mengenal nama-nama benda langit!',
+            targets: [{
+              id: 't1', label: 'Kak Nara', icon: 'nara', factAudio: 'fakta_nara_m2',
+              fact: 'Kamu pengamat langit yang cerdas! Siang ada matahari dan awan, malam ada bulan dan bintang!'
+            }]
+          }
+        ],
+        vocab: [
+          { word: 'Matahari', key: 'kata_matahari', icon: 'sun', info: 'Matahari adalah sumber cahaya dan panas utama bagi bumi pada waktu siang hari.' },
+          { word: 'Bulan', key: 'kata_bulan', icon: 'moon', info: 'Bulan adalah benda langit yang tampak bersinar lembut menemani bumi di malam hari.' },
+          { word: 'Bintang', key: 'kata_bintang', icon: 'star', info: 'Bintang adalah benda langit yang memancarkan cahaya berkelap-kelip di langit malam.' },
+          { word: 'Awan', key: 'kata_berawan', icon: 'cloud', info: 'Awan adalah kumpulan uap air yang melayang tinggi di langit.' },
+          { word: 'Pelangi', key: 'kata_pelangi', icon: 'rainbow', info: 'Pelangi adalah lengkungan cahaya warna-warni yang tampak di langit setelah hujan.' },
+          { word: 'Roket', key: 'kata_roket', icon: 'rocket', info: 'Roket adalah kendaraan super cepat yang membawa astronot terbang ke luar angkasa.' }
+        ],
+        brainBreak: {
+          audioKey: 'jeda_m2',
+          prompt: 'Ayo rentangkan kedua tangan lebar-lebar seperti matahari bersinar di siang hari, lalu kedipkan jari-jari tangan seperti bintang berkelip di malam hari!'
+        },
+        quizzes: [
+          {
+            type: 'single', level: 'Level 1 — Tebak Gambar Cerita', audioKey: 'kuis_m2_1',
+            q: 'Benda langit mana yang bersinar terang pada waktu siang hari?', ans: 1,
+            explainRight: 'Tepat sekali! Matahari bersinar terang menerangi bumi pada siang hari.',
+            explainWrong: 'Belum tepat! Bulan muncul di malam hari, sedangkan yang menerangi siang adalah matahari.',
+            opts: [{ label: 'Bulan', icon: 'moon' }, { label: 'Matahari', icon: 'sun' }]
+          },
+          {
+            type: 'single', level: 'Level 2 — Tebak Gambar Cerita', audioKey: 'kuis_m2_2',
+            q: 'Saat malam hari tiba di atas rumah, benda langit apa yang berkelap-kelip menemani bulan?', ans: 0,
+            explainRight: 'Hebat! Ribuan bintang berkelap-kelip indah menemani bulan di langit malam.',
+            explainWrong: 'Coba lagi! Pelangi muncul setelah hujan di siang hari, kalau malam hari ada bintang.',
+            opts: [{ label: 'Bintang', icon: 'star' }, { label: 'Pelangi', icon: 'rainbow' }]
+          },
+          {
+            type: 'single', level: 'Level 3 — Tebak Gambar Cerita', audioKey: 'kuis_m2_3',
+            q: 'Benda putih lembut seperti kapas yang melayang di langit siang adalah?', ans: 0,
+            explainRight: 'Benar! Awan putih melayang lembut di langit karena tertiup angin.',
+            explainWrong: 'Hampir benar! Roket adalah kendaraan buatan manusia, sedangkan yang seperti kapas adalah awan.',
+            opts: [{ label: 'Awan', icon: 'cloud' }, { label: 'Roket', icon: 'rocket' }]
+          },
+          {
+            type: 'sound', level: 'Level 4 — Tebak Suara Misteri', audioKey: 'kuis_m2_4',
+            soundType: 'twinkle_sound',
+            q: 'Dengarkan bunyi kelap-kelip ajaib ini! Benda langit malam apakah yang berkelap-kelip indah?', ans: 2,
+            explainRight: 'Pintar sekali! Bintang berkelap-kelip indah menghiasi langit malam yang gelap.',
+            explainWrong: 'Coba dengarkan lagi ya! Yang berkelap-kelip di malam hari adalah bintang.',
+            opts: [{ label: 'Awan Putih', icon: 'cloud' }, { label: 'Matahari', icon: 'sun' }, { label: 'Bintang', icon: 'star' }]
+          },
+          {
+            type: 'sound', level: 'Level 5 — Tebak Suara Misteri', audioKey: 'kuis_m2_5',
+            soundType: 'sun_sound',
+            q: 'Dengarkan nada cerah pagi hari ini! Benda langit apakah yang terbit di pagi hari?', ans: 0,
+            explainRight: 'Benar! Matahari terbit di pagi hari membawa cahaya terang dan semangat baru.',
+            explainWrong: 'Dengarkan lagi nada paginya ya! Yang terbit menyinari pagi hari adalah matahari.',
+            opts: [{ label: 'Matahari', icon: 'sun' }, { label: 'Bulan Sabit', icon: 'moon' }, { label: 'Bintang', icon: 'star' }]
+          },
+          {
+            type: 'multi', level: 'Level 6 — Kumpulkan 2 Benda', audioKey: 'kuis_m2_6',
+            q: 'Ayo pilih 2 benda langit yang muncul menemani kita pada malam hari!', ansList: [1, 2],
+            explainRight: 'Hebat! Pada malam hari kita bisa melihat bulan dan bintang berkelap-kelip di langit.',
+            explainWrong: 'Ingat ya, cari 2 benda langit malam: bulan sabit dan bintang!',
+            opts: [{ label: 'Matahari Siang', icon: 'sun' }, { label: 'Bulan', icon: 'moon' }, { label: 'Bintang', icon: 'star' }]
+          },
+          {
+            type: 'multi', level: 'Level 7 — Kumpulkan 2 Benda', audioKey: 'kuis_m2_7',
+            q: 'Sekarang pilih 2 benda langit yang sering kita lihat pada siang hari!', ansList: [0, 1],
+            explainRight: 'Tepat! Matahari bersinar cerah dan awan putih melayang di langit siang hari.',
+            explainWrong: 'Cari 2 benda di langit siang: matahari dan awan putih!',
+            opts: [{ label: 'Matahari', icon: 'sun' }, { label: 'Awan Putih', icon: 'cloud' }, { label: 'Bulan Sabit', icon: 'moon' }]
+          },
+          {
+            type: 'odd', level: 'Level 8 — Detektif Yang Mana BUKAN?', audioKey: 'kuis_m2_8',
+            q: 'Perhatikan 3 gambar ini! Manakah yang BUKAN muncul di langit malam?', ans: 0,
+            explainRight: 'Pintar! Matahari bersinar di siang hari, sedangkan bulan dan bintang muncul malam hari.',
+            explainWrong: 'Bulan dan bintang muncul malam hari, mana yang munculnya di siang hari?',
+            opts: [{ label: 'Matahari', icon: 'sun' }, { label: 'Bulan', icon: 'moon' }, { label: 'Bintang', icon: 'star' }]
+          },
+          {
+            type: 'odd', level: 'Level 9 — Detektif Yang Mana BUKAN?', audioKey: 'kuis_m2_9',
+            q: 'Manakah di bawah ini yang merupakan benda buatan manusia, BUKAN benda langit alami?', ans: 2,
+            explainRight: 'Luar biasa! Bulan dan bintang adalah ciptaan Tuhan di langit, sedangkan roket dibuat manusia.',
+            explainWrong: 'Bulan dan bintang itu alami di langit, cari kendaraan buatan manusia ya!',
+            opts: [{ label: 'Bulan', icon: 'moon' }, { label: 'Bintang', icon: 'star' }, { label: 'Roket', icon: 'rocket' }]
+          },
+          {
+            type: 'order', level: 'Level 10 — Misi Urutan Waktu 1-2-3', audioKey: 'kuis_m2_10',
+            q: 'Urutkan perjalanan langit dari pagi hingga malam tiba! Sentuh urutan ke-1, ke-2, lalu ke-3:',
+            correctOrder: [2, 0, 1],
+            explainRight: 'Hebat! Urutannya: 1. Matahari pagi terbit, 2. Awan siang melayang, 3. Bulan dan bintang malam tiba!',
+            explainWrong: 'Ayo ulangi urutannya: Pertama matahari pagi, kedua awan siang, ketiga bulan malam!',
+            opts: [
+              { label: 'Awan Siang', icon: 'cloud' },
+              { label: 'Bulan Malam', icon: 'moon' },
+              { label: 'Matahari Pagi', icon: 'sun' }
+            ]
+          }
+        ],
+        stickers: ['sun', 'moon', 'star', 'cloud', 'rainbow', 'rocket', 'nara']
+      },
+      {
+        id: 'm3',
+        weekLabel: 'Minggu 3',
+        title: 'Mengenal Planet',
+        desc: 'Bumi, Mars & Saturnus Bercincin',
+        icon: 'saturn',
+        badgeName: 'Kapten Tata Surya',
+        stories: [
+          {
+            audioKey: 'm3_cerita1',
+            text: 'Malam ini Kak Nara bermimpi seru! Di halaman rumah terparkir sebuah roket warna-warni yang siap terbang tinggi menembus awan ke luar angkasa. Ayo sentuh roketnya untuk meluncur!',
+            targets: [{
+              id: 't1', label: 'Roket Meluncur', icon: 'rocket', factAudio: 'fakta_roket',
+              fact: 'Wusss! Roket memiliki mesin pendorong yang sangat kuat sehingga bisa terbang menembus langit menuju ruang angkasa!'
+            }]
+          },
+          {
+            audioKey: 'm3_cerita2',
+            text: 'Roket terbang semakin tinggi. Dari jendela roket, Kak Nara melihat rumah kita dari jauh, yaitu Planet Bumi yang berwarna biru lautan dan hijau daratan. Sentuh Planet Bumi!',
+            targets: [{
+              id: 't1', label: 'Planet Bumi', icon: 'earth', factAudio: 'fakta_bumi',
+              fact: 'Ini rumah kita! Planet Bumi satu-satunya planet yang memiliki air melimpah dan udara segar untuk manusia, hewan, dan tumbuhan!'
+            }]
+          },
+          {
+            audioKey: 'm3_cerita3',
+            text: 'Roket Kak Nara terbang lagi melewati tetangga Bumi yang berwarna jingga kemerahan, namanya Planet Mars! Mars dijuluki Si Planet Merah. Ayo sentuh Planet Mars!',
+            targets: [{
+              id: 't1', label: 'Planet Mars', icon: 'mars', factAudio: 'fakta_mars',
+              fact: 'Tahukah kamu? Planet Mars berwarna merah karena tanah dan pasirnya banyak mengandung karat besi!'
+            }]
+          },
+          {
+            audioKey: 'm3_cerita4',
+            text: 'Lebih jauh lagi, Kak Nara terpesona melihat planet besar yang memakai cincin indah melingkari tubuhnya! Namanya Planet Saturnus. Ayo sentuh Planet Saturnus!',
+            targets: [{
+              id: 't1', label: 'Planet Saturnus', icon: 'saturn', factAudio: 'fakta_saturnus',
+              fact: 'Cantiknya! Cincin besar di sekitar Planet Saturnus sebenarnya terbuat dari jutaan bongkahan es dan batu kecil yang berkilauan!'
+            }]
+          },
+          {
+            audioKey: 'm3_cerita5',
+            text: 'Dari jendela roket, Kak Nara melihat Bumi, Mars, dan Saturnus semuanya berputar tertib mengelilingi matahari di tengah tata surya. Sentuh matahari pusat tata surya!',
+            targets: [{
+              id: 't1', label: 'Matahari', icon: 'sun', factAudio: 'fakta_tata_surya',
+              fact: 'Matahari berada di tengah tata surya, dan semua planet berputar mengelilinginya di jalurnya masing-masing tanpa bertabrakan!'
+            }]
+          },
+          {
+            audioKey: 'm3_cerita6',
+            text: 'Setelah puas menyapa bintang-bintang di angkasa, Kak Nara memutar kemudi roketnya untuk pulang kembali menuju Planet Bumi. Sentuh bintang dan Planet Bumi!',
+            targets: [
+              {
+                id: 't1', label: 'Bintang', icon: 'star', factAudio: 'fakta_bintang_angkasa',
+                fact: 'Di luar angkasa yang gelap, bintang-bintang tampak jauh lebih terang dan jelas!'
+              },
+              {
+                id: 't2', label: 'Bumi', icon: 'earth', factAudio: 'fakta_jaga_bumi',
+                fact: 'Karena Bumi adalah rumah kita bersama, kita harus menjaganya dengan tidak membuang sampah sembarangan!'
+              }
+            ]
+          },
+          {
+            audioKey: 'm3_cerita7',
+            text: 'Roket pun mendarat mulus di halaman rumah dan Kak Nara terbangun dengan senyum bahagia! Ayo sentuh Kak Nara untuk mengenal nama-nama planet!',
+            targets: [{
+              id: 't1', label: 'Kak Nara', icon: 'nara', factAudio: 'fakta_nara_m3',
+              fact: 'Petualangan luar angkasa yang luar biasa! Kamu sudah mengenal Bumi, Mars, dan Saturnus!'
+            }]
+          }
+        ],
+        vocab: [
+          { word: 'Bumi', key: 'kata_bumi', icon: 'earth', info: 'Bumi adalah planet tempat tinggal kita yang memiliki lautan biru dan daratan hijau.' },
+          { word: 'Mars', key: 'kata_mars', icon: 'mars', info: 'Mars adalah planet tetangga Bumi yang dijuluki Si Planet Merah karena tanahnya berpasir merah.' },
+          { word: 'Saturnus', key: 'kata_saturnus', icon: 'saturn', info: 'Saturnus adalah planet raksasa yang terkenal memiliki cincin es indah di sekelilingnya.' },
+          { word: 'Matahari', key: 'kata_matahari', icon: 'sun', info: 'Matahari adalah pusat tata surya yang dikelilingi oleh semua planet.' },
+          { word: 'Roket', key: 'kata_roket', icon: 'rocket', info: 'Roket adalah pesawat khusus penjelajah ruang angkasa.' },
+          { word: 'Bintang', key: 'kata_bintang', icon: 'star', info: 'Bintang adalah bola gas bercahaya yang menghiasi langit malam.' }
+        ],
+        brainBreak: {
+          audioKey: 'jeda_m3',
+          prompt: 'Ayo berdiri melingkar! Berputarlah pelan di tempat seperti planet yang mengelilingi matahari, lalu melompat tinggi seperti roket meluncur!'
+        },
+        quizzes: [
+          {
+            type: 'single', level: 'Level 1 — Tebak Gambar Planet', audioKey: 'kuis_m3_1',
+            q: 'Planet manakah yang menjadi tempat tinggal kita dan berwarna biru hijau?', ans: 0,
+            explainRight: 'Benar! Bumi memiliki banyak air laut berwarna biru dan daratan hijau untuk tempat hidup kita.',
+            explainWrong: 'Coba lagi! Mars berwarna merah berpasir, sedangkan rumah kita adalah Bumi.',
+            opts: [{ label: 'Bumi', icon: 'earth' }, { label: 'Mars', icon: 'mars' }]
+          },
+          {
+            type: 'single', level: 'Level 2 — Tebak Gambar Planet', audioKey: 'kuis_m3_2',
+            q: 'Planet cantik manakah yang memiliki cincin besar melingkarinya?', ans: 1,
+            explainRight: 'Hebat! Saturnus memiliki cincin besar dari es dan batu yang melingkari tubuhnya.',
+            explainWrong: 'Yuk perhatikan gambarnya! Yang punya cincin besar di pinggangnya adalah Saturnus.',
+            opts: [{ label: 'Bumi', icon: 'earth' }, { label: 'Saturnus', icon: 'saturn' }]
+          },
+          {
+            type: 'single', level: 'Level 3 — Tebak Gambar Planet', audioKey: 'kuis_m3_3',
+            q: 'Planet berwarna merah kemerahan di sebelah Bumi bernama?', ans: 0,
+            explainRight: 'Pintar sekali! Mars dijuluki Si Planet Merah karena warna permukaannya kemerahan.',
+            explainWrong: 'Hampir tepat! Saturnus berwarna kuning kecokelatan bercincin, yang merah adalah Mars.',
+            opts: [{ label: 'Mars', icon: 'mars' }, { label: 'Saturnus', icon: 'saturn' }]
+          },
+          {
+            type: 'sound', level: 'Level 4 — Tebak Suara Misteri', audioKey: 'kuis_m3_4',
+            soundType: 'rocket_sound',
+            q: 'Wusss! Dengarkan suara mesin meluncur ke angkasa ini! Kendaraan apakah itu?', ans: 1,
+            explainRight: 'Betul sekali! Itu adalah suara roket luar angkasa yang meluncur cepat mengunjungi planet-planet.',
+            explainWrong: 'Dengarkan lagi suara meluncurnya ya! Kendaraan astronot ke ruang angkasa adalah roket.',
+            opts: [{ label: 'Payung', icon: 'umbrella' }, { label: 'Roket', icon: 'rocket' }, { label: 'Awan', icon: 'cloud' }]
+          },
+          {
+            type: 'sound', level: 'Level 5 — Tebak Suara Misteri', audioKey: 'kuis_m3_5',
+            soundType: 'twinkle_sound',
+            q: 'Dengarkan suara kilauan bintang di luar angkasa! Benda bercahaya apakah yang menemani perjalanan roket?', ans: 0,
+            explainRight: 'Tepat! Bintang-bintang berkilauan indah di ruang angkasa.',
+            explainWrong: 'Dengarkan lagi bunyi kilauannya ya! Yang berkilauan di angkasa adalah bintang.',
+            opts: [{ label: 'Bintang', icon: 'star' }, { label: 'Payung', icon: 'umbrella' }, { label: 'Hujan', icon: 'rain' }]
+          },
+          {
+            type: 'multi', level: 'Level 6 — Kumpulkan 2 Planet', audioKey: 'kuis_m3_6',
+            q: 'Ayo pilih 2 gambar yang merupakan nama-nama planet di tata surya!', ansList: [0, 1],
+            explainRight: 'Luar biasa! Bumi dan Saturnus adalah planet yang berputar mengelilingi matahari.',
+            explainWrong: 'Ayo cari 2 planet: Planet Bumi yang biru dan Planet Saturnus yang bercincin!',
+            opts: [{ label: 'Planet Bumi', icon: 'earth' }, { label: 'Planet Saturnus', icon: 'saturn' }, { label: 'Payung', icon: 'umbrella' }]
+          },
+          {
+            type: 'multi', level: 'Level 7 — Kumpulkan 2 Planet', audioKey: 'kuis_m3_7',
+            q: 'Pilih 2 planet bertetangga: Si Planet Merah dan Si Planet Bercincin!', ansList: [1, 2],
+            explainRight: 'Hebat sekali! Mars berwarna merah dan Saturnus memakai cincin besar.',
+            explainWrong: 'Cari 2 planet ya: Planet Mars yang merah dan Planet Saturnus yang bercincin!',
+            opts: [{ label: 'Roket', icon: 'rocket' }, { label: 'Planet Mars', icon: 'mars' }, { label: 'Planet Saturnus', icon: 'saturn' }]
+          },
+          {
+            type: 'odd', level: 'Level 8 — Detektif Yang Mana BUKAN?', audioKey: 'kuis_m3_8',
+            q: 'Perhatikan 3 gambar ini! Manakah yang BUKAN nama planet?', ans: 2,
+            explainRight: 'Cerdas! Bumi dan Mars adalah planet, sedangkan roket adalah kendaraan terbang.',
+            explainWrong: 'Bumi dan Mars adalah planet bulat, mana yang bukan planet?',
+            opts: [{ label: 'Bumi', icon: 'earth' }, { label: 'Mars', icon: 'mars' }, { label: 'Roket', icon: 'rocket' }]
+          },
+          {
+            type: 'odd', level: 'Level 9 — Detektif Yang Mana BUKAN?', audioKey: 'kuis_m3_9',
+            q: 'Manakah benda yang TIDAK ada di luar angkasa?', ans: 0,
+            explainRight: 'Betul! Payung digunakan di bumi saat hujan, bukan di luar angkasa.',
+            explainWrong: 'Saturnus dan bintang ada di ruang angkasa, mana benda yang dipakai saat hujan?',
+            opts: [{ label: 'Payung', icon: 'umbrella' }, { label: 'Saturnus', icon: 'saturn' }, { label: 'Bintang', icon: 'star' }]
+          },
+          {
+            type: 'order', level: 'Level 10 — Misi Urutan Petualangan 1-2-3', audioKey: 'kuis_m3_10',
+            q: 'Urutkan perjalanan roket Kak Nara dari Bumi menuju planet terjauh! Sentuh urutan ke-1, ke-2, lalu ke-3:',
+            correctOrder: [1, 2, 0],
+            explainRight: 'Luar biasa! Urutannya: 1. Berangkat dari Bumi, 2. Melewati Mars, 3. Sampai di Saturnus bercincin!',
+            explainWrong: 'Ayo ulangi urutannya: Pertama dari Bumi, kedua lewat Mars, ketiga sampai Saturnus!',
+            opts: [
+              { label: 'Planet Saturnus', icon: 'saturn' },
+              { label: 'Planet Bumi', icon: 'earth' },
+              { label: 'Planet Mars', icon: 'mars' }
+            ]
+          }
+        ],
+        stickers: ['earth', 'mars', 'saturn', 'rocket', 'sun', 'star', 'nara']
+      },
+      {
+        id: 'm4',
+        weekLabel: 'Minggu 4',
+        title: 'Misi Besar Alam Semesta',
+        desc: 'Ulasan Seru Cuaca, Langit & Planet',
+        icon: 'rocket',
+        badgeName: 'Juara Penjelajah Semesta',
+        stories: [
+          {
+            audioKey: 'm4_cerita1',
+            text: 'Hari ini adalah hari perayaan di taman rumah Kak Nara! Kak Nara mengajakmu mengingat kembali semua petualangan seru kita dari awal sampai akhir. Sentuh Kak Nara untuk mulai!',
+            targets: [{
+              id: 't1', label: 'Kak Nara', icon: 'nara', factAudio: 'fakta_nara_m4',
+              fact: 'Selamat datang di misi terakhir! Kamu sudah belajar banyak hal hebat tentang alam semesta ciptaan Tuhan!'
+            }]
+          },
+          {
+            audioKey: 'm4_cerita2',
+            text: 'Pertama, kita ingat kembali cuaca di sekitar rumah: ada matahari yang cerah dan pelangi indah yang muncul setelah hujan reda. Sentuh matahari dan pelangi!',
+            targets: [
+              {
+                id: 't1', label: 'Matahari', icon: 'sun', factAudio: 'fakta_ulang_matahari',
+                fact: 'Matahari membuat pagi dan siang hari menjadi terang benderang dan hangat!'
+              },
+              {
+                id: 't2', label: 'Pelangi', icon: 'rainbow', factAudio: 'fakta_ulang_pelangi',
+                fact: 'Pelangi punya tujuh warna indah yang muncul saat matahari bertemu sisa hujan!'
+              }
+            ]
+          },
+          {
+            audioKey: 'm4_cerita3',
+            text: 'Kedua, saat hari berubah malam di atas rumah, langit dihiasi oleh bulan sabit dan bintang-bintang yang berkelip. Ayo sentuh bulan dan bintang!',
+            targets: [
+              {
+                id: 't1', label: 'Bulan', icon: 'moon', factAudio: 'fakta_ulang_bulan',
+                fact: 'Bulan setia menemani bumi di malam hari dengan cahayanya yang lembut!'
+              },
+              {
+                id: 't2', label: 'Bintang', icon: 'star', factAudio: 'fakta_ulang_bintang',
+                fact: 'Bintang berkelap-kelip indah menghiasi gelapnya langit malam!'
+              }
+            ]
+          },
+          {
+            audioKey: 'm4_cerita4',
+            text: 'Ketiga, saat terbang ke luar angkasa, kita menyapa Planet Bumi rumah kita dan Planet Saturnus yang memakai cincin cantik. Sentuh keduanya!',
+            targets: [
+              {
+                id: 't1', label: 'Bumi', icon: 'earth', factAudio: 'fakta_ulang_bumi',
+                fact: 'Bumi adalah planet tempat tinggal kita semua yang kaya akan air dan tumbuhan!'
+              },
+              {
+                id: 't2', label: 'Saturnus', icon: 'saturn', factAudio: 'fakta_ulang_saturnus',
+                fact: 'Saturnus mudah dikenali karena memiliki cincin es raksasa yang cantik!'
+              }
+            ]
+          },
+          {
+            audioKey: 'm4_cerita5',
+            text: 'Tidak ketinggalan tetangga Bumi kita yang berwarna merah gagah berani, yaitu Planet Mars! Ayo sentuh Planet Mars!',
+            targets: [{
+              id: 't1', label: 'Planet Mars', icon: 'mars', factAudio: 'fakta_ulang_mars',
+              fact: 'Mars adalah Si Planet Merah yang berputar mengelilingi matahari di sebelah Bumi!'
+            }]
+          },
+          {
+            audioKey: 'm4_cerita6',
+            text: 'Semua misi pengamatan sudah lengkap! Roket Kak Nara siap menyalakan kembang api bintang di angkasa. Sentuh roketnya!',
+            targets: [{
+              id: 't1', label: 'Roket Siap', icon: 'rocket', factAudio: 'fakta_ulang_roket',
+              fact: 'Roket meluncur cepat membawa semangat belajar kita setinggi langit!'
+            }]
+          },
+          {
+            audioKey: 'm4_cerita7',
+            text: 'Kamu hebat sekali sudah menemani Kak Nara bertualang! Selesaikan kegiatan hari ini untuk membuka lencana terakhir di Paspor Penjelajahmu!',
+            targets: [{
+              id: 't1', label: 'Bintang Juara', icon: 'star', factAudio: 'fakta_juara',
+              fact: 'Kamu adalah Penjelajah Cilik yang cerdas, berani, dan suka belajar hal baru!'
+            }]
+          }
+        ],
+        vocab: [
+          { word: 'Cerah', key: 'kata_cerah', icon: 'sun', info: 'Cuaca cerah ditandai matahari bersinar terang dan langit biru bersih.' },
+          { word: 'Pelangi', key: 'kata_pelangi', icon: 'rainbow', info: 'Pelangi muncul melengkung warna-warni di langit setelah hujan.' },
+          { word: 'Bulan', key: 'kata_bulan', icon: 'moon', info: 'Bulan adalah benda langit yang tampak bersinar pada malam hari.' },
+          { word: 'Bumi', key: 'kata_bumi', icon: 'earth', info: 'Bumi adalah planet rumah kita yang memiliki laut biru dan daratan hijau.' },
+          { word: 'Saturnus', key: 'kata_saturnus', icon: 'saturn', info: 'Saturnus adalah planet besar yang dikelilingi cincin es berkilau.' },
+          { word: 'Roket', key: 'kata_roket', icon: 'rocket', info: 'Roket adalah kendaraan penjelajah ruang angkasa.' }
+        ],
+        brainBreak: {
+          audioKey: 'jeda_m4',
+          prompt: 'Ayo tepuk tangan tiga kali, lompat setinggi bintang, dan beri tos kepada teman di sebelahmu!'
+        },
+        quizzes: [
+          {
+            type: 'single', level: 'Level 1 — Tebak Gambar Ulasan', audioKey: 'kuis_m4_1',
+            q: 'Benda apakah yang dipakai saat turun hujan di luar rumah?', ans: 1,
+            explainRight: 'Betul! Payung melindungi tubuh kita agar tidak basah terkena air hujan.',
+            explainWrong: 'Coba lagi! Roket untuk terbang ke angkasa, kalau hujan kita memakai payung.',
+            opts: [{ label: 'Roket', icon: 'rocket' }, { label: 'Payung', icon: 'umbrella' }]
+          },
+          {
+            type: 'single', level: 'Level 2 — Tebak Gambar Ulasan', audioKey: 'kuis_m4_2',
+            q: 'Benda langit manakah yang muncul pada malam hari?', ans: 0,
+            explainRight: 'Hebat! Bulan bersinar lembut menemani langit malam bersama bintang.',
+            explainWrong: 'Yuk ingat lagi! Pelangi butuh sinar matahari siang, kalau malam hari ada bulan.',
+            opts: [{ label: 'Bulan', icon: 'moon' }, { label: 'Pelangi', icon: 'rainbow' }]
+          },
+          {
+            type: 'single', level: 'Level 3 — Tebak Gambar Ulasan', audioKey: 'kuis_m4_3',
+            q: 'Planet tempat kita hidup bersama keluarga bernama?', ans: 1,
+            explainRight: 'Luar biasa! Bumi adalah rumah kita semua yang harus selalu kita jaga.',
+            explainWrong: 'Hampir benar! Saturnus itu planet bercincin, tempat tinggal kita bernama Bumi.',
+            opts: [{ label: 'Saturnus', icon: 'saturn' }, { label: 'Bumi', icon: 'earth' }]
+          },
+          {
+            type: 'sound', level: 'Level 4 — Tebak Suara Misteri', audioKey: 'kuis_m4_4',
+            soundType: 'rocket_sound',
+            q: 'Dengarkan suara roket Kak Nara meluncur tinggi! Kendaraan angkasa manakah yang berbunyi seperti itu?', ans: 0,
+            explainRight: 'Tepat sekali! Roket melesat kencang menuju luar angkasa untuk menjelajahi planet.',
+            explainWrong: 'Coba klik tombol suara misterinya lagi ya! Itu suara roket meluncur.',
+            opts: [{ label: 'Roket', icon: 'rocket' }, { label: 'Pelangi', icon: 'rainbow' }, { label: 'Bulan', icon: 'moon' }]
+          },
+          {
+            type: 'sound', level: 'Level 5 — Tebak Suara Misteri', audioKey: 'kuis_m4_5',
+            soundType: 'rain_sound',
+            q: 'Dengarkan suara titik air jatuh membasahi tanaman di halaman! Cuaca apakah ini?', ans: 2,
+            explainRight: 'Hebat! Suara rintik air itu adalah cuaca hujan yang menyegarkan tanaman.',
+            explainWrong: 'Dengarkan lagi suara rintik airnya ya! Itu adalah cuaca hujan.',
+            opts: [{ label: 'Saturnus', icon: 'saturn' }, { label: 'Matahari', icon: 'sun' }, { label: 'Hujan', icon: 'rain' }]
+          },
+          {
+            type: 'multi', level: 'Level 6 — Kumpulkan 2 Planet', audioKey: 'kuis_m4_6',
+            q: 'Pilih 2 planet yang sudah kita kunjungi bersama Kak Nara!', ansList: [0, 2],
+            explainRight: 'Selamat! Kamu berhasil mengenali Planet Mars Si Planet Merah dan Planet Bumi rumah kita!',
+            explainWrong: 'Cari 2 planet ya: Planet Mars yang merah dan Planet Bumi yang biru hijau!',
+            opts: [{ label: 'Planet Mars', icon: 'mars' }, { label: 'Awan Hujan', icon: 'rain' }, { label: 'Planet Bumi', icon: 'earth' }]
+          },
+          {
+            type: 'multi', level: 'Level 7 — Kumpulkan 2 Benda Malam', audioKey: 'kuis_m4_7',
+            q: 'Pilih 2 benda langit yang bersinar indah saat malam hari!', ansList: [1, 2],
+            explainRight: 'Pintar! Bulan dan bintang menghiasi gelapnya langit malam.',
+            explainWrong: 'Cari 2 benda langit malam: bulan sabit dan bintang berkelip!',
+            opts: [{ label: 'Matahari', icon: 'sun' }, { label: 'Bulan', icon: 'moon' }, { label: 'Bintang', icon: 'star' }]
+          },
+          {
+            type: 'odd', level: 'Level 8 — Detektif Yang Mana BUKAN?', audioKey: 'kuis_m4_8',
+            q: 'Perhatikan 3 gambar ini! Manakah yang BUKAN berada di luar angkasa?', ans: 1,
+            explainRight: 'Tepat! Bumi dan Saturnus adalah planet di angkasa, sedangkan hujan terjadi di bumi.',
+            explainWrong: 'Bumi dan Saturnus itu planet, mana yang termasuk cuaca?',
+            opts: [{ label: 'Planet Bumi', icon: 'earth' }, { label: 'Cuaca Hujan', icon: 'rain' }, { label: 'Planet Saturnus', icon: 'saturn' }]
+          },
+          {
+            type: 'odd', level: 'Level 9 — Detektif Yang Mana BUKAN?', audioKey: 'kuis_m4_9',
+            q: 'Manakah di bawah ini yang BUKAN planet?', ans: 0,
+            explainRight: 'Cerdas sekali! Pelangi adalah cahaya warna-warni di langit setelah hujan, bukan planet.',
+            explainWrong: 'Mars dan Bumi adalah planet, mana yang muncul setelah hujan?',
+            opts: [{ label: 'Pelangi', icon: 'rainbow' }, { label: 'Planet Mars', icon: 'mars' }, { label: 'Planet Bumi', icon: 'earth' }]
+          },
+          {
+            type: 'order', level: 'Level 10 — Misi Urutan Besar 1-2-3', audioKey: 'kuis_m4_10',
+            q: 'Misi terakhir! Urutkan petualangan kita dari rumah menuju luar angkasa! Sentuh urutan ke-1, ke-2, lalu ke-3:',
+            correctOrder: [2, 0, 1],
+            explainRight: 'Luar biasa! 1. Melihat matahari di rumah, 2. Naik roket terbang, 3. Menyapa Planet Saturnus bercincin!',
+            explainWrong: 'Ulangi urutannya ya: Pertama matahari di rumah, kedua naik roket, ketiga sampai di Saturnus!',
+            opts: [
+              { label: 'Terbang Naik Roket', icon: 'rocket' },
+              { label: 'Sampai di Saturnus', icon: 'saturn' },
+              { label: 'Matahari di Rumah', icon: 'sun' }
+            ]
+          }
+        ],
+        stickers: ['sun', 'rainbow', 'moon', 'star', 'earth', 'saturn', 'rocket', 'nara']
+      }
+    ];
+
+    /* =====================================================================
+       4. STATE APLIKASI & NAVIGASI ZONA
+       ===================================================================== */
+    let currentWeekIdx = 0;
+    let currentZoneIdx = 0;
+    let storyChapterIdx = 0;
+    let foundTargets = {};
+    let activeFact = null;
+    let quizIdx = 0;
+    let multiSelected = [];
+    let orderSelected = [];
+    let isQuizLocked = false;
+    let brainTimerInterval = null;
+    let unlockedBadges = JSON.parse(localStorage.getItem('paspor_semesta_id') || '{}');
+
+    const ZONES = [
+      '1. Cerita Dongeng',
+      '2. Kosakata',
+      '3. Simulator',
+      '4. Jeda Gerak',
+      '5. Tantangan (10 Level)',
+      '6. Studio Kreasi',
+      '7. Klaim Lencana'
+    ];
+
+    function initApp() {
+      document.getElementById('brand-logo').innerHTML = renderArt('rocket', 48);
+      document.getElementById('hero-mascot').innerHTML = renderArt('nara', 165);
+      renderWeeksGrid();
+      renderPassport();
+    }
+
+    function renderWeeksGrid() {
+      const box = document.getElementById('weeks-container');
+      box.innerHTML = CURRICULUM.map((w, idx) => {
+        const done = unlockedBadges[w.id];
+        return `
+          <div class="week-card" onclick="startWeek(${idx})">
+            <span class="week-badge">${w.weekLabel} ${done ? '✅ Selesai' : ''}</span>
+            <div>${renderArt(w.icon, 86)}</div>
+            <h3>${w.title}</h3>
+            <p>${w.desc}</p>
+            <button class="btn btn-cyan" style="width:100%; justify-content:center;">Buka Misi</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function goHome() {
+      stopAllAudio();
+      clearInterval(brainTimerInterval);
+      document.getElementById('workspace-view').classList.remove('active');
+      document.getElementById('home-view').style.display = 'block';
+      renderWeeksGrid();
+    }
+
+    function startWeek(weekIdx) {
+      currentWeekIdx = weekIdx;
+      currentZoneIdx = 0;
+      storyChapterIdx = 0;
+      foundTargets = {};
+      activeFact = null;
+      quizIdx = 0;
+      multiSelected = [];
+      orderSelected = [];
+      isQuizLocked = false;
+      document.getElementById('home-view').style.display = 'none';
+      document.getElementById('workspace-view').classList.add('active');
+      document.getElementById('ws-title').textContent = `${CURRICULUM[weekIdx].weekLabel}: ${CURRICULUM[weekIdx].title}`;
+      renderZone();
+    }
+
+    function switchZone(zIdx) {
+      stopAllAudio();
+      clearInterval(brainTimerInterval);
+      currentZoneIdx = zIdx;
+      if (zIdx === 0) { storyChapterIdx = 0; foundTargets = {}; activeFact = null; }
+      if (zIdx === 4) { quizIdx = 0; multiSelected = []; orderSelected = []; isQuizLocked = false; }
+      renderZone();
+    }
+
+    function renderZone() {
+      const stepper = document.getElementById('zone-stepper');
+      stepper.innerHTML = ZONES.map((name, i) => `
+        <button class="step-pill ${i === currentZoneIdx ? 'active' : (i < currentZoneIdx ? 'done' : '')}" onclick="switchZone(${i})">${name}</button>
+      `).join('');
+
+      const container = document.getElementById('zone-content');
+      const week = CURRICULUM[currentWeekIdx];
+
+      if (currentZoneIdx === 0) renderStoryZone(container, week, true);
+      else if (currentZoneIdx === 1) renderVocabZone(container, week);
+      else if (currentZoneIdx === 2) renderSimulatorZone(container, week);
+      else if (currentZoneIdx === 3) renderBrainBreakZone(container, week);
+      else if (currentZoneIdx === 4) renderQuizZone(container, week);
+      else if (currentZoneIdx === 5) renderStudioZone(container, week);
+      else if (currentZoneIdx === 6) renderBadgeZone(container, week);
+    }
+
+    /* --- ZONA 1: CERITA DONGENG --- */
+    function renderStoryZone(container, week, shouldPlayVoice = true) {
+      const chap = week.stories[storyChapterIdx];
+      const allFound = chap.targets.every(t => foundTargets[t.id]);
+
+      container.innerHTML = `
+        <div class="story-stage">
+          <div class="story-dots">
+            ${week.stories.map((_, i) => `
+              <span class="story-dot ${i === storyChapterIdx ? 'active' : (i < storyChapterIdx ? 'done' : '')}"></span>
+            `).join('')}
+          </div>
+          <div class="story-scene-box">
+            ${chap.targets.map(t => {
+              const isDone = foundTargets[t.id];
+              return `
+                <div class="story-target ${isDone ? 'found' : ''}" onclick="clickStoryTarget('${t.id}')">
+                  ${!isDone ? `<div class="visual-cue-hand">👇</div>` : `<div style="font-size:1.5rem;">💡</div>`}
+                  <div>${renderArt(t.icon, 90)}</div>
+                  <div style="font-weight:800; margin-top:6px;">${t.label}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${activeFact ? `
+            <div class="fact-bubble">
+              <div>${renderArt('nara', 62)}</div>
+              <div>
+                <strong>✨ Info Seru dari Kak Nara (${activeFact.title}):</strong>
+                <p>${activeFact.text}</p>
+              </div>
+            </div>
+          ` : ''}
+
+          <p class="story-caption">${chap.text}</p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            ${storyChapterIdx > 0 ? `<button class="btn btn-slate" onclick="prevStoryChapter()">⬅ Cerita Sebelumnya</button>` : ''}
+            ${allFound
+              ? (storyChapterIdx < week.stories.length - 1
+                  ? `<button class="btn btn-green btn-lg" onclick="nextStoryChapter()">Lanjut Cerita ➡</button>`
+                  : `<button class="btn btn-sun btn-lg" onclick="switchZone(1)">Lanjut ke Kosakata ➡</button>`)
+              : `<div style="background:rgba(255,190,11,0.18); padding:10px 18px; border-radius:30px; font-weight:800; color:var(--accent-sun);">👆 Sentuh gambar yang ditunjuk tangan untuk mendengar fakta serunya!</div>`
+            }
+          </div>
+        </div>
+      `;
+
+      if (shouldPlayVoice) {
+        playHybridVoice(chap.audioKey, chap.text);
+      }
+    }
+
+    function clickStoryTarget(id) {
+      const week = CURRICULUM[currentWeekIdx];
+      const chap = week.stories[storyChapterIdx];
+      const target = chap.targets.find(t => t.id === id);
+      if (!target) return;
+
+      foundTargets[id] = true;
+      activeFact = { title: target.label, text: target.fact };
+      playChime('good');
+      playHybridVoice(target.factAudio, target.fact);
+      renderStoryZone(document.getElementById('zone-content'), week, false);
+    }
+
+    function nextStoryChapter() {
+      storyChapterIdx++;
+      foundTargets = {};
+      activeFact = null;
+      renderStoryZone(document.getElementById('zone-content'), CURRICULUM[currentWeekIdx], true);
+    }
+    function prevStoryChapter() {
+      storyChapterIdx--;
+      foundTargets = {};
+      activeFact = null;
+      renderStoryZone(document.getElementById('zone-content'), CURRICULUM[currentWeekIdx], true);
+    }
+
+    /* --- ZONA 2: KOSAKATA --- */
+    function renderVocabZone(container, week) {
+      container.innerHTML = `
+        <div style="text-align:center;">
+          <h3>Sentuh Gambar untuk Mendengar Arti & Penjelasannya! 🗣️</h3>
+          <div class="vocab-grid">
+            ${week.vocab.map((v, idx) => `
+              <div class="vocab-card" id="vcard-${idx}" onclick="selectVocabCard(${idx})">
+                <div>${renderArt(v.icon, 84)}</div>
+                <h4>${v.word}</h4>
+                <span style="font-size:0.85rem; color:var(--accent-cyan);">💡 Sentuh untuk Tahu</span>
+              </div>
+            `).join('')}
+          </div>
+          <div id="vocab-explain-box"></div>
+          <div style="margin-top:20px;">
+            <button class="btn btn-sun btn-lg" onclick="switchZone(2)">Lanjut ke Simulator Ajaib ➡</button>
+          </div>
+        </div>
+      `;
+      playHybridVoice('instruksi_kosakata', 'Ayo sentuh setiap gambar untuk mendengar arti dan penjelasannya!');
+    }
+
+    function selectVocabCard(idx) {
+      const week = CURRICULUM[currentWeekIdx];
+      const v = week.vocab[idx];
+      document.querySelectorAll('.vocab-card').forEach(el => el.classList.remove('active-vocab'));
+      const card = document.getElementById(`vcard-${idx}`);
+      if (card) card.classList.add('active-vocab');
+
+      const box = document.getElementById('vocab-explain-box');
+      box.innerHTML = `
+        <div class="fact-bubble">
+          <div>${renderArt(v.icon, 62)}</div>
+          <div>
+            <strong>📖 Mengenal Kata "${v.word}":</strong>
+            <p>${v.info}</p>
+          </div>
+        </div>
+      `;
+      playChime('good');
+      playHybridVoice(v.key, `${v.word}. ${v.info}`);
+    }
+
+    /* --- ZONA 3: SIMULATOR REAKTIF --- */
+    function renderSimulatorZone(container, week) {
+      container.innerHTML = `
+        <div style="text-align:center;">
+          <h3>Simulator Interaktif — Coba Ubah Keadaannya!</h3>
+          <div id="sim-screen" class="sim-canvas" style="background:linear-gradient(180deg, #38bdf8, #bae6fd);">
+            <div id="sim-weather-layer"></div>
+            <div style="z-index:2; text-align:center;">
+              <div id="sim-main-icon">${renderArt(week.icon, 86)}</div>
+              <div id="sim-nara">${renderArt('nara', 86)}</div>
+              <div id="sim-status" style="background:rgba(0,0,0,0.65); padding:10px 20px; border-radius:30px; font-weight:800; margin-top:8px; max-width:640px;">
+                Pilih tombol di bawah untuk melihat perubahan alam!
+              </div>
+            </div>
+          </div>
+          <div class="sim-controls">
+            <button class="btn btn-sun" onclick="setSimState('cerah')">☀️ Cuaca Cerah / Siang</button>
+            <button class="btn btn-cyan" onclick="setSimState('hujan')">🌧️ Turun Hujan</button>
+            <button class="btn btn-purple" onclick="setSimState('malam')">🌙 Langit Malam & Bintang</button>
+            <button class="btn btn-pink" onclick="setSimState('planet')">🪐 Orbit Tata Surya</button>
+          </div>
+          <div style="margin-top:20px;">
+            <button class="btn btn-green btn-lg" onclick="switchZone(3)">Lanjut ke Jeda Gerak ➡</button>
+          </div>
+        </div>
+      `;
+      playHybridVoice('instruksi_simulator', 'Ayo tekan tombol warna-warni di bawah untuk mencoba mengubah cuaca dan langit!');
+    }
+
+    function setSimState(mode) {
+      const screen = document.getElementById('sim-screen');
+      const layer = document.getElementById('sim-weather-layer');
+      const mainIcon = document.getElementById('sim-main-icon');
+      const naraEl = document.getElementById('sim-nara');
+      const status = document.getElementById('sim-status');
+      layer.innerHTML = '';
+      playChime('good');
+
+      if (mode === 'cerah') {
+        screen.style.background = 'linear-gradient(180deg, #0284c7 0%, #7dd3fc 100%)';
+        mainIcon.innerHTML = renderArt('sun', 86);
+        naraEl.innerHTML = renderArt('nara', 86);
+        const msg = 'Langit biru cerah! Sinar matahari membuat bumi hangat dan menjemur pakaian jadi cepat kering.';
+        status.textContent = msg;
+        playHybridVoice('sim_cerah', msg);
+      } else if (mode === 'hujan') {
+        screen.style.background = 'linear-gradient(180deg, #334155 0%, #64748b 100%)';
+        mainIcon.innerHTML = renderArt('rain', 86);
+        naraEl.innerHTML = renderArt('umbrella', 86) + renderArt('nara', 86);
+        const msg = 'Rintik hujan turun dari awan mendung! Kak Nara memakai payung agar tubuhnya tetap kering.';
+        status.textContent = msg;
+        for (let i = 0; i < 28; i++) {
+          const drop = document.createElement('div');
+          drop.className = 'rain-drop';
+          drop.style.left = Math.random() * 100 + '%';
+          drop.style.animationDelay = Math.random() * 0.7 + 's';
+          layer.appendChild(drop);
+        }
+        playHybridVoice('sim_hujan', msg);
+      } else if (mode === 'malam') {
+        screen.style.background = 'linear-gradient(180deg, #090d24 0%, #1e1b4b 100%)';
+        mainIcon.innerHTML = renderArt('moon', 86) + renderArt('star', 86);
+        naraEl.innerHTML = renderArt('nara', 86);
+        const msg = 'Malam tiba! Karena bagian bumi ini membelakangi matahari, langit menjadi gelap dan tampak bulan serta bintang.';
+        status.textContent = msg;
+        playHybridVoice('sim_malam', msg);
+      } else if (mode === 'planet') {
+        screen.style.background = 'radial-gradient(circle, #311042 0%, #090d24 100%)';
+        mainIcon.innerHTML = renderArt('earth', 80) + renderArt('saturn', 80) + renderArt('mars', 80);
+        naraEl.innerHTML = renderArt('rocket', 86);
+        const msg = 'Di tata surya, Bumi yang biru, Mars yang merah, dan Saturnus yang bercincin semuanya berputar mengelilingi matahari!';
+        status.textContent = msg;
+        playHybridVoice('sim_planet', msg);
+      }
+    }
+
+    /* --- ZONA 4: JEDA GERAK --- */
+    function renderBrainBreakZone(container, week) {
+      let sec = 45;
+      container.innerHTML = `
+        <div class="brain-break-box">
+          <h2 style="margin:0;">🤸‍♀️ Waktunya Jeda Gerak Bersama!</h2>
+          <p style="font-size:1.25rem; font-weight:800; max-width:650px; margin:12px auto;">
+            ${week.brainBreak.prompt}
+          </p>
+          <div class="timer-circle" id="bb-timer">${sec}</div>
+          <p style="font-weight:700;">Ikuti gerakan bersama ibu guru dan teman-teman sebelum lanjut bermain!</p>
+          <button class="btn btn-purple btn-lg" onclick="switchZone(4)">Selesai Bergerak, Lanjut Tantangan ➡</button>
+        </div>
+      `;
+      playHybridVoice(week.brainBreak.audioKey, week.brainBreak.prompt);
+      brainTimerInterval = setInterval(() => {
+        sec--;
+        const el = document.getElementById('bb-timer');
+        if (el) el.textContent = sec > 0 ? sec : '🎉';
+        if (sec <= 0) {
+          clearInterval(brainTimerInterval);
+          playChime('good');
+        }
+      }, 1000);
+    }
+
+    /* --- ZONA 5: TANTANGAN 10 LEVEL VARIATIF (TUNGGU SUARA HABIS BARU PINDAH!) --- */
+    function renderQuizZone(container, week) {
+      const q = week.quizzes[quizIdx];
+      isQuizLocked = false;
+      multiSelected = [];
+      orderSelected = [];
+
+      let extraActionHtml = '';
+      if (q.type === 'sound') {
+        extraActionHtml = `
+          <div style="margin:12px 0;">
+            <button class="btn btn-cyan btn-lg" onclick="playMysterySoundEffect('${q.soundType}')">🔊 Putar Suara Misteri</button>
+          </div>
+        `;
+      } else if (q.type === 'multi') {
+        extraActionHtml = `
+          <div style="margin:8px 0; font-weight:800; color:var(--accent-sun);">
+            ✨ Sentuh 2 gambar yang benar di bawah ini! (<span id="multi-count">0</span>/2 terpilih)
+          </div>
+        `;
+      } else if (q.type === 'odd') {
+        extraActionHtml = `
+          <div style="margin:8px 0; font-weight:800; color:#fb7185;">
+            🔍 Jadilah Detektif! Temukan 1 gambar yang berbeda sendiri!
+          </div>
+        `;
+      } else if (q.type === 'order') {
+        extraActionHtml = `
+          <div style="margin:8px 0; display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <span style="font-weight:800; color:var(--accent-sun);">🔢 Sentuh berurutan: ke-1 ➔ ke-2 ➔ ke-3 (<span id="order-count">0</span>/3)</span>
+            <button class="btn btn-slate" style="padding:6px 14px; font-size:0.85rem;" onclick="resetOrderSelection()">↺ Ulangi Urutan</button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div style="text-align:center; max-width:780px; margin:0 auto;">
+          <div class="quiz-progress-dots">
+            ${week.quizzes.map((_, i) => `
+              <span class="q-dot ${i === quizIdx ? 'active' : (i < quizIdx ? 'done' : '')}">${i + 1}</span>
+            `).join('')}
+          </div>
+          <span class="week-badge" style="background:var(--accent-purple);">${q.level} (${quizIdx + 1}/${week.quizzes.length})</span>
+          <h3 style="font-size:1.42rem; margin-bottom:8px;">${q.q}</h3>
+          ${extraActionHtml}
+          <div class="quiz-options" id="quiz-options-wrap">
+            ${q.opts.map((opt, idx) => `
+              <div class="quiz-opt" id="qopt-${idx}" onclick="handleQuizClick(${idx})">
+                <span class="order-badge" id="obadge-${idx}" style="display:none;"></span>
+                <div>${renderArt(opt.icon, 86)}</div>
+                <span>${opt.label}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div id="quiz-feedback" style="margin-top:16px;"></div>
+        </div>
+      `;
+
+      playHybridVoice(q.audioKey, q.q, () => {
+        if (q.type === 'sound') {
+          playMysterySoundEffect(q.soundType);
+        }
+      });
+    }
+
+    function resetOrderSelection() {
+      if (isQuizLocked) return;
+      orderSelected = [];
+      const countEl = document.getElementById('order-count');
+      if (countEl) countEl.textContent = '0';
+      document.querySelectorAll('.quiz-opt').forEach(el => el.classList.remove('selected-good'));
+      document.querySelectorAll('.order-badge').forEach(b => { b.style.display = 'none'; b.textContent = ''; });
+    }
+
+    function advanceToNextQuiz() {
+      const week = CURRICULUM[currentWeekIdx];
+      advanceTimeout = setTimeout(() => {
+        if (quizIdx < week.quizzes.length - 1) {
+          quizIdx++;
+          renderZone();
+        } else {
+          switchZone(5);
+        }
+      }, 1100);
+    }
+
+    function showQuizCorrect(q) {
+      isQuizLocked = true;
+      document.querySelectorAll('.quiz-opt').forEach(el => el.classList.add('locked'));
+      playChime('good');
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.innerHTML = `
+        <div class="fact-bubble">
+          <div>${renderArt('nara', 58)}</div>
+          <div>
+            <strong>🎉 Hebat Sekali!</strong>
+            <p>${q.explainRight}</p>
+          </div>
+        </div>
+      `;
+      playHybridVoice(`${q.audioKey}_benar`, q.explainRight, advanceToNextQuiz);
+    }
+
+    function showQuizWrong(q, idx) {
+      playChime('bad');
+      const el = document.getElementById(`qopt-${idx}`);
+      if (el) {
+        el.classList.add('shake');
+        setTimeout(() => el.classList.remove('shake'), 450);
+      }
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.innerHTML = `
+        <div class="fact-bubble" style="background:linear-gradient(135deg,#92400e,#b45309); border-color:#fbbf24;">
+          <div>${renderArt('nara', 58)}</div>
+          <div>
+            <strong>😊 Yuk Kita Perhatikan Lagi!</strong>
+            <p>${q.explainWrong}</p>
+          </div>
+        </div>
+      `;
+      playHybridVoice(`${q.audioKey}_coba`, q.explainWrong);
+    }
+
+    function handleQuizClick(idx) {
+      if (isQuizLocked) return;
+      const week = CURRICULUM[currentWeekIdx];
+      const q = week.quizzes[quizIdx];
+
+      // Tipe 1, 2, 4: Pilihan Tunggal (Tebak Gambar, Tebak Suara, Detektif Yang Mana Bukan)
+      if (q.type === 'single' || q.type === 'sound' || q.type === 'odd') {
+        if (idx === q.ans) {
+          document.getElementById(`qopt-${idx}`).classList.add('selected-good');
+          showQuizCorrect(q);
+        } else {
+          showQuizWrong(q, idx);
+        }
+        return;
+      }
+
+      // Tipe 3: Kumpulkan 2 Benda
+      if (q.type === 'multi') {
+        if (q.ansList.includes(idx)) {
+          if (!multiSelected.includes(idx)) {
+            multiSelected.push(idx);
+            document.getElementById(`qopt-${idx}`).classList.add('selected-good');
+            document.getElementById('multi-count').textContent = multiSelected.length;
+            playChime('good');
+          }
+          if (multiSelected.length === q.ansList.length) {
+            showQuizCorrect(q);
+          }
+        } else {
+          showQuizWrong(q, idx);
+        }
+        return;
+      }
+
+      // Tipe 5: Misi Urutan Kejadian 1-2-3
+      if (q.type === 'order') {
+        if (orderSelected.includes(idx)) return;
+        const expectedIdx = q.correctOrder[orderSelected.length];
+        if (idx === expectedIdx) {
+          orderSelected.push(idx);
+          const stepNum = orderSelected.length;
+          document.getElementById(`qopt-${idx}`).classList.add('selected-good');
+          const badge = document.getElementById(`obadge-${idx}`);
+          badge.textContent = stepNum;
+          badge.style.display = 'flex';
+          document.getElementById('order-count').textContent = stepNum;
+          playChime('good');
+
+          if (orderSelected.length === q.correctOrder.length) {
+            showQuizCorrect(q);
+          }
+        } else {
+          showQuizWrong(q, idx);
+        }
+      }
+    }
+
+    /* --- ZONA 6: STUDIO KREASI --- */
+    function renderStudioZone(container, week) {
+      container.innerHTML = `
+        <div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <h3 style="margin:0;">🎨 Studio Kreasi: Klik Stiker & Geser di Papan Gambar!</h3>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-slate" onclick="clearBoard()">🗑️ Bersihkan</button>
+              <button class="btn btn-green" onclick="downloadArtwork()">📸 Simpan Karyaku</button>
+            </div>
+          </div>
+          <div class="studio-layout">
+            <div class="sticker-palette">
+              ${week.stickers.map(st => `
+                <div class="sticker-btn" onclick="addStickerToBoard('${st}')">
+                  ${renderArt(st, 52)}
+                </div>
+              `).join('')}
+            </div>
+            <div id="creative-board" class="creative-board"></div>
+          </div>
+          <div style="text-align:center; margin-top:18px;">
+            <button class="btn btn-sun btn-lg" onclick="switchZone(6)">Selesai Berkreasi & Klaim Lencana 🏅</button>
+          </div>
+        </div>
+      `;
+      playHybridVoice('instruksi_studio', 'Klik stiker di sebelah kiri, lalu geser ke mana saja sesuai imajinasimu!');
+    }
+
+    function addStickerToBoard(iconKey) {
+      const board = document.getElementById('creative-board');
+      const item = document.createElement('div');
+      item.className = 'placed-sticker';
+      item.innerHTML = renderArt(iconKey, 86);
+      item.style.left = (40 + Math.random() * 180) + 'px';
+      item.style.top = (40 + Math.random() * 140) + 'px';
+
+      let isDragging = false, offsetX = 0, offsetY = 0;
+      const startDrag = (e) => {
+        isDragging = true;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const rect = item.getBoundingClientRect();
+        offsetX = clientX - rect.left;
+        offsetY = clientY - rect.top;
+      };
+      const onDrag = (e) => {
+        if (!isDragging) return;
+        e.preventDefault();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const boardRect = board.getBoundingClientRect();
+        item.style.left = (clientX - boardRect.left - offsetX) + 'px';
+        item.style.top = (clientY - boardRect.top - offsetY) + 'px';
+      };
+      const endDrag = () => { isDragging = false; };
+
+      item.addEventListener('mousedown', startDrag);
+      item.addEventListener('touchstart', startDrag);
+      window.addEventListener('mousemove', onDrag);
+      window.addEventListener('touchmove', onDrag, { passive: false });
+      window.addEventListener('mouseup', endDrag);
+      window.addEventListener('touchend', endDrag);
+
+      board.appendChild(item);
+      playChime('good');
+    }
+
+    function clearBoard() {
+      document.getElementById('creative-board').innerHTML = '';
+    }
+
+    function downloadArtwork() {
+      const board = document.getElementById('creative-board');
+      const canvas = document.createElement('canvas');
+      canvas.width = board.offsetWidth || 700;
+      canvas.height = board.offsetHeight || 340;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#1d3557');
+      grad.addColorStop(1, '#457b9d');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const stickers = board.querySelectorAll('.placed-sticker');
+      let loaded = 0;
+      if (stickers.length === 0) {
+        triggerPngDownload(canvas);
+        return;
+      }
+      stickers.forEach(st => {
+        const imgEl = st.querySelector('img');
+        const svgEl = st.querySelector('svg');
+        const x = parseFloat(st.style.left) || 20;
+        const y = parseFloat(st.style.top) || 20;
+
+        if (imgEl) {
+          ctx.drawImage(imgEl, x, y, 86, 86);
+          loaded++;
+          if (loaded === stickers.length) triggerPngDownload(canvas);
+        } else if (svgEl) {
+          const xml = new XMLSerializer().serializeToString(svgEl);
+          const img = new Image();
+          img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(xml)));
+          img.onload = () => {
+            ctx.drawImage(img, x, y, 86, 86);
+            loaded++;
+            if (loaded === stickers.length) triggerPngDownload(canvas);
+          };
+        }
+      });
+    }
+
+    function triggerPngDownload(canvas) {
+      const link = document.createElement('a');
+      link.download = `Karya-Alam-Semesta-${CURRICULUM[currentWeekIdx].weekLabel}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      playChime('good');
+    }
+
+    /* --- ZONA 7: KLAIM LENCANA --- */
+    function renderBadgeZone(container, week) {
+      unlockedBadges[week.id] = true;
+      localStorage.setItem('paspor_semesta_id', JSON.stringify(unlockedBadges));
+      renderPassport();
+      playChime('good');
+
+      container.innerHTML = `
+        <div style="text-align:center; padding:20px;">
+          <div style="font-size:3rem;">🏆</div>
+          <h2 style="color:var(--accent-sun);">Selamat! Lencana Baru Terbuka!</h2>
+          <div style="margin:14px auto;">${renderArt(week.icon, 90)}</div>
+          <h3>"${week.badgeName}"</h3>
+          <p style="color:var(--text-soft);">Kamu telah menyelesaikan seluruh kegiatan pada ${week.weekLabel}: ${week.title}.</p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:18px;">
+            <button class="btn btn-sun btn-lg" onclick="openModal('modal-paspor')">🏅 Lihat Paspor Saya</button>
+            <button class="btn btn-cyan btn-lg" onclick="goHome()">🏠 Kembali ke Peta Utama</button>
+          </div>
+        </div>
+      `;
+      playHybridVoice('selamat_lencana', `Selamat! Kamu berhasil mendapatkan lencana ${week.badgeName}!`);
+    }
+
+    function renderPassport() {
+      const grid = document.getElementById('passport-grid');
+      grid.innerHTML = CURRICULUM.map(w => {
+        const isOpen = unlockedBadges[w.id];
+        return `
+          <div class="passport-item ${isOpen ? 'unlocked' : ''}">
+            <div>${isOpen ? renderArt(w.icon, 56) : '🔒'}</div>
+            <div style="font-weight:800; margin-top:6px;">${w.badgeName}</div>
+            <small style="color:var(--text-soft);">${w.weekLabel}</small>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+    initApp();
+  </script>
+</body>
+</html>
